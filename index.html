@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ibex Football Academy — Elite youth football development in Addis Ababa, Ethiopia">
+<title>Ibex FC — Football Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, updateDoc, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey:"AIzaSyA0V1bMhrLcDJlWCFz-9dX9ZUiVijLifkI",
+  authDomain:"data-by-jo.firebaseapp.com",
+  projectId:"data-by-jo",
+  storageBucket:"data-by-jo.firebasestorage.app",
+  messagingSenderId:"493581075111",
+  appId:"1:493581075111:web:a6087a1f7dcc95b4f31182"
+};
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+window._db=db;
+window._FS={doc,getDoc,setDoc,addDoc,deleteDoc,updateDoc,collection,getDocs,query,where};
+window._fbReady=true;
+document.dispatchEvent(new Event('fb-ready'));
+</script>
+
+<style>
+/* ════════════════════════════════════════
+   DESIGN SYSTEM — IBEX FC
+   Aesthetic: Bold Editorial Football
+   Dark primary, crimson red, sharp white
+════════════════════════════════════════ */
+:root {
+  /* Colors */
+  --ink:    #080808;
+  --ink2:   #111111;
+  --ink3:   #1c1c1c;
+  --ink4:   #272727;
+  --red:    #dc2626;
+  --red2:   #b91c1c;
+  --red3:   #7f1d1d;
+  --red-a:  rgba(220,38,38,.12);
+  --red-b:  rgba(220,38,38,.22);
+  --snow:   #ffffff;
+  --snow2:  #f5f5f5;
+  --fog:    rgba(255,255,255,.55);
+  --mist:   rgba(255,255,255,.28);
+  --haze:   rgba(255,255,255,.1);
+  --border: rgba(255,255,255,.08);
+  --bord2:  rgba(255,255,255,.15);
+  /* Fonts */
+  --fh: 'Bebas Neue', sans-serif;
+  --fs: 'Instrument Serif', serif;
+  --fb: 'DM Sans', sans-serif;
+  /* Spacing */
+  --r:  14px;
+  --rs: 8px;
+  /* Shadows */
+  --sh:  0 2px 16px rgba(0,0,0,.5);
+  --sh2: 0 8px 48px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--ink);color:var(--snow);font-family:var(--fb);overflow-x:hidden}
+::selection{background:var(--red);color:var(--snow)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ══ VIEWS ══ */
+.view{display:none}
+.view.on{display:block}
+#view-website{display:block}
+
+/* ════════════════════════════════════════
+   WEBSITE — NAV
+════════════════════════════════════════ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:90;transition:all .3s;padding:0 6vw}
+.nav.scrolled{background:rgba(8,8,8,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-logo{font-family:var(--fh);font-size:28px;color:var(--snow);letter-spacing:.04em;cursor:pointer;transition:color .2s}
+.nav-logo span{color:var(--red)}
+.nav-logo:hover{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-link{font-family:var(--fb);font-size:13px;font-weight:500;color:var(--fog);cursor:pointer;transition:color .2s;letter-spacing:.02em;position:relative;padding:4px 0}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--red);transition:width .2s}
+.nav-link:hover{color:var(--snow)}.nav-link:hover::after{width:100%}
+.nav-cta{background:var(--red);color:var(--snow);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:13px;font-weight:600;padding:9px 20px;cursor:pointer;transition:all .18s;white-space:nowrap}
+.nav-cta:hover{background:var(--red2);transform:translateY(-1px)}
+.nav-portal-btn{background:transparent;border:1px solid var(--bord2);color:var(--fog);border-radius:var(--rs);font-family:var(--fb);font-size:13px;font-weight:500;padding:8px 18px;cursor:pointer;transition:all .18s}
+.nav-portal-btn:hover{border-color:var(--red);color:var(--snow)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger span{width:24px;height:2px;background:var(--snow);border-radius:2px;transition:all .2s}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--ink);z-index:89;padding:90px 6vw 40px;flex-direction:column;gap:24px}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{font-size:28px;font-family:var(--fh);letter-spacing:.06em;color:var(--snow)}
+@media(max-width:820px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 6vw}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--ink) 0%,#1a0505 40%,var(--ink) 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+.hero-orb{position:absolute;top:10%;right:5%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.18) 0%,transparent 70%);filter:blur(40px);pointer-events:none}
+.hero-orb2{position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.08) 0%,transparent 70%);filter:blur(60px);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:780px}
+.hero-eyebrow{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';width:32px;height:1.5px;background:var(--red)}
+.hero-title{font-family:var(--fh);font-size:clamp(64px,9vw,130px);line-height:.92;color:var(--snow);letter-spacing:.02em;margin-bottom:24px}
+.hero-title .red{color:var(--red)}
+.hero-title .italic{font-family:var(--fs);font-style:italic;font-size:.78em;color:var(--fog)}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--fog);line-height:1.7;max-width:540px;margin-bottom:40px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:var(--snow);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:14px;font-weight:600;padding:14px 28px;cursor:pointer;transition:all .18s;letter-spacing:.02em}
+.btn-primary:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(220,38,38,.4)}
+.btn-secondary{background:transparent;color:var(--snow);border:1px solid var(--bord2);border-radius:var(--rs);font-family:var(--fb);font-size:14px;font-weight:500;padding:14px 28px;cursor:pointer;transition:all .18s}
+.btn-secondary:hover{border-color:var(--snow);background:var(--haze)}
+.hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
+.hero-stat-num{font-family:var(--fh);font-size:42px;color:var(--snow);line-height:1}
+.hero-stat-num span{color:var(--red)}
+.hero-stat-label{font-size:11px;color:var(--fog);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mist);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--fb)}
+.hero-scroll-line{width:1px;height:48px;background:linear-gradient(var(--red),transparent);animation:scrollDown 2s infinite}
+@keyframes scrollDown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════ */
+.section{padding:100px 6vw}
+.section-eyebrow{font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-eyebrow::before{content:'';width:24px;height:1.5px;background:var(--red)}
+.section-title{font-family:var(--fh);font-size:clamp(40px,5vw,72px);color:var(--snow);line-height:.95;letter-spacing:.02em;margin-bottom:20px}
+.section-title .red{color:var(--red)}
+.section-sub{font-size:16px;color:var(--fog);line-height:1.7;max-width:560px}
+.section-header{margin-bottom:64px}
+.section-dark{background:var(--ink2)}
+.section-darker{background:var(--ink3)}
+.divider{width:100%;height:1px;background:var(--border)}
+
+/* ════════════════════════════════════════
+   ABOUT SECTION
+════════════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-badge{display:inline-flex;align-items:center;gap:8px;background:var(--red-a);border:1px solid var(--red-b);border-radius:4px;padding:8px 16px;font-family:var(--fb);font-size:11px;font-weight:600;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+.about-body{font-size:16px;color:var(--fog);line-height:1.8}
+.about-body p{margin-bottom:16px}
+.about-body strong{color:var(--snow);font-weight:600}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.pillar{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:border-color .2s}
+.pillar:hover{border-color:var(--red)}
+.pillar-ico{font-size:24px;margin-bottom:10px}
+.pillar-title{font-family:var(--fh);font-size:18px;color:var(--snow);letter-spacing:.04em;margin-bottom:6px}
+.pillar-body{font-size:13px;color:var(--fog);line-height:1.6}
+.about-visual{position:relative}
+.about-img-box{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.about-img-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(220,38,38,.15),transparent)}
+.about-img-placeholder{font-family:var(--fh);font-size:80px;color:var(--red);opacity:.3;text-align:center;line-height:1}
+.about-card-float{position:absolute;bottom:-20px;right:-20px;background:var(--red);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sh2)}
+.about-card-num{font-family:var(--fh);font-size:48px;color:var(--snow);line-height:1}
+.about-card-label{font-size:11px;color:rgba(255,255,255,.7);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+/* ════════════════════════════════════════
+   VISION MISSION
+════════════════════════════════════════ */
+.vm-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.vm-card{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);padding:32px;transition:all .2s;position:relative;overflow:hidden}
+.vm-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red)}
+.vm-card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.vm-card-ico{width:48px;height:48px;background:var(--red-a);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;border:1px solid var(--red-b)}
+.vm-card-title{font-family:var(--fh);font-size:28px;color:var(--snow);letter-spacing:.04em;margin-bottom:12px}
+.vm-card-body{font-size:14px;color:var(--fog);line-height:1.75}
+
+/* ════════════════════════════════════════
+   PROGRAMS
+════════════════════════════════════════ */
+.programs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.program-card{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);padding:28px 22px;cursor:pointer;transition:all .22s;text-align:center;position:relative;overflow:hidden}
+.program-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(220,38,38,.15),transparent);opacity:0;transition:opacity .22s}
+.program-card:hover{border-color:var(--red);transform:translateY(-4px)}.program-card:hover::after{opacity:1}
+.program-age{font-family:var(--fh);font-size:56px;color:var(--red);letter-spacing:.02em;line-height:1;margin-bottom:6px}
+.program-label{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--snow);margin-bottom:16px}
+.program-details{font-size:13px;color:var(--fog);line-height:1.7}
+.program-tag{display:inline-block;background:var(--red-a);border:1px solid var(--red-b);color:var(--red);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-top:14px}
+
+/* ════════════════════════════════════════
+   COACHES
+════════════════════════════════════════ */
+.coaches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.coach-card{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .22s}
+.coach-card:hover{border-color:var(--red);transform:translateY(-4px)}
+.coach-photo{aspect-ratio:1;background:var(--ink4);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.coach-photo-placeholder{font-family:var(--fh);font-size:72px;color:var(--red);opacity:.25}
+.coach-photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8),transparent)}
+.coach-info{padding:20px}
+.coach-name{font-family:var(--fh);font-size:24px;color:var(--snow);letter-spacing:.04em;line-height:1}
+.coach-role{font-size:11px;color:var(--red);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.coach-bio{font-size:13px;color:var(--fog);margin-top:10px;line-height:1.65}
+.coach-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.coach-tag{font-size:10px;background:var(--haze);border:1px solid var(--border);color:var(--fog);padding:3px 9px;border-radius:4px;font-weight:500}
+
+/* ════════════════════════════════════════
+   FACILITIES
+════════════════════════════════════════ */
+.facilities-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.facility-card{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:0;transition:border-color .2s}
+.facility-card:hover{border-color:var(--red)}
+.facility-ico-wrap{background:var(--red-a);border-right:1px solid var(--border);padding:28px 24px;display:flex;align-items:center;justify-content:center;font-size:32px;min-width:80px}
+.facility-body{padding:22px 24px}
+.facility-name{font-family:var(--fh);font-size:22px;color:var(--snow);letter-spacing:.04em;margin-bottom:6px}
+.facility-desc{font-size:13px;color:var(--fog);line-height:1.6}
+
+/* ════════════════════════════════════════
+   JOIN / CTA
+════════════════════════════════════════ */
+.join-section{background:var(--red);padding:100px 6vw;text-align:center;position:relative;overflow:hidden}
+.join-section::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:rgba(0,0,0,.15);pointer-events:none}
+.join-title{font-family:var(--fh);font-size:clamp(48px,7vw,100px);color:var(--snow);line-height:.9;letter-spacing:.02em;margin-bottom:20px;position:relative;z-index:1}
+.join-sub{font-size:18px;color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 40px;line-height:1.7;position:relative;z-index:1}
+.join-btn{background:var(--snow);color:var(--red);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:15px;font-weight:700;padding:16px 36px;cursor:pointer;transition:all .18s;position:relative;z-index:1}
+.join-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+
+/* ════════════════════════════════════════
+   CONTACT / FOOTER
+════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.contact-ico{width:44px;height:44px;background:var(--red-a);border:1px solid var(--red-b);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-label{font-size:11px;color:var(--mist);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.contact-value{font-size:15px;color:var(--snow);font-weight:500}
+.contact-form{background:var(--ink3);border:1px solid var(--border);border-radius:var(--r);padding:32px}
+.contact-form-title{font-family:var(--fh);font-size:28px;color:var(--snow);letter-spacing:.04em;margin-bottom:20px}
+.cf-input{width:100%;background:var(--ink4);border:1px solid var(--border);border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:14px;padding:12px 16px;margin-bottom:12px;transition:border-color .15s}
+.cf-input:focus{outline:none;border-color:var(--red);background:var(--ink2)}
+.cf-input::placeholder{color:var(--mist)}
+.cf-submit{width:100%;background:var(--red);color:var(--snow);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:14px;font-weight:600;padding:13px;cursor:pointer;transition:all .15s;letter-spacing:.02em}
+.cf-submit:hover{background:var(--red2)}
+.footer{background:var(--ink);border-top:1px solid var(--border);padding:48px 6vw}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:var(--fh);font-size:24px;color:var(--snow)}.footer-logo span{color:var(--red)}
+.footer-copy{font-size:12px;color:var(--mist)}
+.footer-links{display:flex;gap:20px}
+.footer-link{font-size:12px;color:var(--mist);cursor:pointer;transition:color .15s}.footer-link:hover{color:var(--snow)}
+
+/* ════════════════════════════════════════
+   PORTAL — LOADING
+════════════════════════════════════════ */
+#view-portal{background:var(--ink)}
+.portal-loading{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.portal-load-logo{font-family:var(--fh);font-size:52px;color:var(--snow)}
+.portal-load-logo span{color:var(--red)}
+.ld{display:flex;gap:6px}
+.ld i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+.ld i:nth-child(2){animation-delay:.2s}
+.ld i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+
+/* ════════════════════════════════════════
+   PORTAL — AUTH
+════════════════════════════════════════ */
+.portal-auth{min-height:100vh;display:flex;align-items:stretch;background:var(--ink)}
+.pa-left{flex:1;background:linear-gradient(135deg,var(--ink2) 0%,#1a0404 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;position:relative;overflow:hidden}
+.pa-left::before{content:'IBEX';position:absolute;bottom:-40px;right:-20px;font-family:var(--fh);font-size:220px;color:rgba(220,38,38,.06);line-height:1;pointer-events:none;letter-spacing:.02em}
+.pa-orb{position:absolute;top:0;left:0;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,.12),transparent 70%);filter:blur(40px);pointer-events:none}
+.pa-logo{font-family:var(--fh);font-size:56px;color:var(--snow);letter-spacing:.04em;line-height:1;position:relative;z-index:1;text-align:center}
+.pa-logo span{color:var(--red)}
+.pa-tagline{font-family:var(--fb);font-size:11px;letter-spacing:.22em;color:var(--mist);text-transform:uppercase;margin-top:8px;text-align:center;position:relative;z-index:1}
+.pa-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red-a);border:1px solid var(--red-b);border-radius:20px;padding:6px 16px;font-size:11px;color:var(--red);font-weight:600;margin-top:16px;position:relative;z-index:1;font-family:var(--fb);letter-spacing:.04em}
+.pa-features{margin-top:40px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;width:100%;max-width:320px}
+.pa-feature{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--fog);background:var(--haze);border:1px solid var(--border);border-radius:var(--rs);padding:12px 16px}
+.pa-feature-ico{font-size:16px}
+.pa-right{width:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;background:var(--ink);border-left:1px solid var(--border)}
+.pa-form-title{font-family:var(--fh);font-size:32px;color:var(--snow);letter-spacing:.04em;margin-bottom:4px}
+.pa-form-sub{font-size:13px;color:var(--fog);margin-bottom:24px}
+
+/* Register big button */
+.reg-hero-btn{width:100%;background:var(--red);border:none;border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .18s;margin-bottom:12px;box-shadow:0 4px 24px rgba(220,38,38,.25)}
+.reg-hero-btn:hover{background:var(--red2);transform:translateY(-1px);box-shadow:0 6px 32px rgba(220,38,38,.35)}
+.reg-hero-btn-ico{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.reg-hero-btn-t{font-family:var(--fb);font-size:14px;font-weight:700;color:var(--snow)}
+.reg-hero-btn-s{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px}
+.reg-hero-btn-arr{margin-left:auto;color:rgba(255,255,255,.5);font-size:20px}
+
+/* Portal divider */
+.p-div{display:flex;align-items:center;gap:10px;color:var(--mist);font-size:10px;font-family:var(--fb);letter-spacing:.1em;text-transform:uppercase;margin:10px 0}
+.p-div::before,.p-div::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Staff card */
+.staff-login-card{background:var(--ink2);border:1px solid var(--bord2);border-radius:var(--r);overflow:hidden;width:100%}
+.slc-header{background:var(--ink3);padding:12px 16px;border-bottom:1px solid var(--border)}
+.slc-title{font-family:var(--fb);font-size:12px;font-weight:700;color:var(--snow)}
+.slc-sub{font-size:10px;color:var(--mist);margin-top:1px}
+.slc-body{padding:14px}
+
+/* User items */
+.u-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:var(--rs);cursor:pointer;transition:all .14s;border:1px solid var(--border);margin-bottom:7px;background:var(--ink3)}
+.u-item:hover{border-color:var(--red);background:var(--red-a)}
+.u-av{width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--fb);font-size:11px;font-weight:700;color:var(--snow);flex-shrink:0}
+.u-name{font-family:var(--fb);font-size:13px;font-weight:600;color:var(--snow)}
+.u-role{font-size:10px;color:var(--mist);text-transform:uppercase;letter-spacing:.07em;margin-top:1px}
+.u-arrow{margin-left:auto;color:var(--mist);font-size:18px}
+
+/* Portal inputs */
+.pf{margin-bottom:11px}
+.pl{font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fog);margin-bottom:5px}
+.pi{width:100%;background:var(--ink3);border:1px solid var(--bord2);border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:14px;padding:11px 14px;transition:border-color .15s}
+.pi:focus{outline:none;border-color:var(--red)}
+.pi::placeholder{color:var(--mist)}
+.pi option{background:var(--ink2)}
+.perr{font-size:11px;color:var(--red);margin-top:5px;min-height:14px;font-weight:500}
+.p-btn{width:100%;background:var(--red);color:var(--snow);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:14px;font-weight:700;padding:13px;cursor:pointer;margin-top:4px;transition:all .15s}
+.p-btn:hover{background:var(--red2)}
+.p-btn:disabled{opacity:.45;cursor:not-allowed}
+.p-link{background:none;border:none;color:var(--mist);font-size:12px;cursor:pointer;font-family:var(--fb);width:100%;text-align:center;padding:8px;transition:color .15s}
+.p-link:hover{color:var(--snow)}
+.u-link-btn{background:none;border:none;color:var(--mist);font-size:11px;cursor:pointer;font-family:var(--fb);width:100%;text-align:center;padding:6px;transition:color .15s;display:block;margin-top:4px}
+.u-link-btn:hover{color:var(--red)}
+@media(max-width:780px){.portal-auth{flex-direction:column}.pa-left{padding:60px 24px 40px;min-height:auto}.pa-right{width:100%;padding:30px 24px}.pa-features{display:none}}
+
+/* ════════════════════════════════════════
+   PORTAL — REGISTRATION
+════════════════════════════════════════ */
+#portal-register{min-height:100vh;background:var(--ink);overflow-y:auto}
+.preg-bar{background:var(--red);padding:48px 20px 22px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.preg-bar::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(0,0,0,.1)}
+.preg-back{background:rgba(255,255,255,.15);border:none;border-radius:50%;width:40px;height:40px;color:var(--snow);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0;position:relative;z-index:1}
+.preg-back:hover{background:rgba(255,255,255,.25)}
+.preg-bar-t{font-family:var(--fh);font-size:30px;color:var(--snow);letter-spacing:.02em;line-height:1;position:relative;z-index:1}
+.preg-bar-s{font-size:11px;color:rgba(255,255,255,.65);margin-top:3px;font-family:var(--fb);position:relative;z-index:1}
+.preg-body{padding:16px 16px 56px;max-width:620px;margin:0 auto}
+.preg-card{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:12px}
+.preg-card-title{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.preg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preg-lbl{font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--fog);margin-bottom:5px}
+.preg-inp{width:100%;background:var(--ink3);border:1px solid var(--bord2);border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:13px;padding:10px 13px;transition:border-color .15s}
+.preg-inp:focus{outline:none;border-color:var(--red)}
+.preg-inp::placeholder{color:var(--mist)}
+.preg-inp option{background:var(--ink2)}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan-c{background:var(--ink3);border:2px solid var(--border);border-radius:var(--r);padding:18px;cursor:pointer;transition:all .18s;text-align:center}
+.plan-c:hover{border-color:var(--red);background:var(--red-a);transform:translateY(-2px)}
+.plan-c.sel{border-color:var(--red);background:var(--red-a);box-shadow:0 4px 20px rgba(220,38,38,.2)}
+.plan-c-name{font-family:var(--fh);font-size:19px;color:var(--snow);letter-spacing:.02em;line-height:1}
+.plan-c-period{font-family:var(--fb);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin:5px 0;font-weight:600}
+.plan-c-price{font-family:var(--fh);font-size:26px;color:var(--red);letter-spacing:.02em}
+.preg-submit{width:100%;background:var(--red);color:var(--snow);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:15px;font-weight:700;padding:15px;cursor:pointer;margin-top:6px;transition:all .15s;box-shadow:0 4px 20px rgba(220,38,38,.25)}
+.preg-submit:hover{background:var(--red2);transform:translateY(-1px)}
+.preg-submit:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ════════════════════════════════════════
+   PORTAL — PAYMENT
+════════════════════════════════════════ */
+#portal-payment{min-height:100vh;background:var(--ink);overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.pay-bar{background:var(--red);width:100%;padding:48px 20px 22px;display:flex;align-items:center;gap:14px}
+.pay-body{width:100%;max-width:520px;padding:20px 16px 56px}
+.pay-card{background:var(--ink2);border:1px solid var(--bord2);border-radius:var(--r);overflow:hidden;margin-bottom:14px;box-shadow:var(--sh)}
+.pay-card-header{background:var(--red);padding:16px 22px;display:flex;align-items:center;justify-content:space-between}
+.pay-card-ht{font-family:var(--fh);font-size:18px;color:var(--snow);letter-spacing:.04em}
+.pay-card-body{padding:20px 22px}
+.pay-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.pay-row:last-child{border-bottom:none}
+.pay-row-l{font-size:10px;color:var(--fog);letter-spacing:.1em;text-transform:uppercase;font-family:var(--fb);font-weight:600}
+.pay-row-v{font-size:14px;color:var(--snow);font-weight:500}
+.pay-row-v.big{font-family:var(--fh);font-size:28px;color:var(--red);letter-spacing:.04em}
+.pay-row-v.mono{font-family:var(--fh);font-size:22px;letter-spacing:.1em}
+.pay-note{background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.18);border-radius:var(--rs);padding:13px 16px;font-size:12px;color:var(--fog);line-height:1.65}
+.pay-contact{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;margin-bottom:14px}
+.pay-contact-t{font-size:10px;color:var(--mist);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:10px;font-family:var(--fb)}
+.pay-phone{font-size:14px;color:var(--snow);font-weight:500;margin-bottom:4px}
+.upload-zone{border:2px dashed var(--bord2);border-radius:var(--r);padding:24px;text-align:center;cursor:pointer;transition:border-color .15s;background:var(--ink2)}
+.upload-zone:hover{border-color:var(--red)}
+.pay-submit{width:100%;background:var(--red);color:var(--snow);border:none;border-radius:var(--rs);font-family:var(--fb);font-size:15px;font-weight:700;padding:15px;cursor:pointer;transition:all .15s;box-shadow:0 4px 20px rgba(220,38,38,.25);margin-bottom:10px}
+.pay-submit:hover{background:var(--red2);transform:translateY(-1px)}
+.pay-submit:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ════════════════════════════════════════
+   PORTAL — THANK YOU
+════════════════════════════════════════ */
+#portal-thankyou{min-height:100vh;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:30px 20px}
+.ty-box{width:480px;max-width:96vw;text-align:center}
+.ty-ico{width:80px;height:80px;background:rgba(34,197,94,.12);border:2px solid rgba(34,197,94,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px}
+.ty-title{font-family:var(--fh);font-size:42px;color:var(--snow);letter-spacing:.04em;margin-bottom:8px}
+.ty-sub{font-size:14px;color:var(--fog);line-height:1.8;margin-bottom:28px}
+.ty-details{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;margin-bottom:24px;text-align:left}
+.ty-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.ty-row:last-child{border-bottom:none}
+.ty-row-l{color:var(--fog)}
+.ty-row-v{color:var(--snow);font-weight:600}
+
+/* ════════════════════════════════════════
+   PORTAL — APP (Dashboard)
+════════════════════════════════════════ */
+#portal-app{min-height:100vh;background:var(--ink);display:flex}
+.app-sidebar{background:var(--ink2);width:250px;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--border)}
+.app-brand{padding:20px 18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer}
+.app-brand:hover .app-brand-logo{color:var(--red)}
+.app-brand-logo{font-family:var(--fh);font-size:22px;color:var(--snow);letter-spacing:.02em;transition:color .15s}
+.app-brand-logo span{color:var(--red)}
+.app-brand-sub{font-family:var(--fb);font-size:9px;letter-spacing:.18em;color:var(--mist);text-transform:uppercase;margin-top:2px}
+.app-user{margin:12px 14px;background:var(--red);border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:10px}
+.app-user-av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-family:var(--fb);font-size:11px;font-weight:700;color:var(--snow);flex-shrink:0;border:2px solid rgba(255,255,255,.22)}
+.app-user-name{font-family:var(--fb);font-size:13px;font-weight:700;color:var(--snow)}
+.app-user-role{font-size:10px;color:rgba(255,255,255,.6);margin-top:1px;text-transform:uppercase;letter-spacing:.06em}
+.app-nav-grp{padding:8px 0 2px}
+.app-nav-lbl{font-family:var(--fb);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding:0 18px;margin-bottom:2px;font-weight:600}
+.app-nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;color:var(--fog);font-size:12px;font-weight:500;transition:all .14s;border-left:3px solid transparent}
+.app-nav-item:hover{background:var(--ink3);color:var(--snow)}
+.app-nav-item.on{background:var(--red-a);color:var(--snow);border-left-color:var(--red);font-weight:600}
+.app-nav-ico{font-size:15px;width:18px;text-align:center}
+.app-sidebar-foot{margin-top:auto;padding:13px 14px;border-top:1px solid var(--border)}
+.app-logout{background:none;border:1px solid var(--bord2);border-radius:var(--rs);color:var(--fog);font-size:12px;cursor:pointer;padding:9px 14px;width:100%;font-family:var(--fb);font-weight:500;transition:all .14s;text-align:left}
+.app-logout:hover{border-color:var(--red);color:var(--red)}
+.app-main{flex:1;min-width:0;overflow:hidden}
+.app-topbar{background:var(--ink2);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.app-topbar-title{font-family:var(--fh);font-size:24px;color:var(--snow);letter-spacing:.03em}
+.app-topbar-r{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.app-sec{display:none;padding:22px 24px;animation:fi .2s ease}.app-sec.on{display:block}
+@keyframes fi{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Dashboard stat cards */
+.d-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:20px}
+.d-card{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.d-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red)}
+.d-card-l{font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-bottom:8px}
+.d-card-v{font-family:var(--fh);font-size:38px;color:var(--snow);line-height:1}
+.d-card-v.r{color:var(--red)}
+.d-card-s{font-size:10px;color:var(--mist);margin-top:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.d-panel{background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.d-ptitle{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.d-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.d-tbl th{font-family:var(--fb);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);font-weight:600;padding:8px 11px;text-align:left;border-bottom:1px solid var(--border)}
+.d-tbl td{padding:10px 11px;border-bottom:1px solid var(--border);color:var(--fog)}
+.d-tbl td:first-child{color:var(--snow);font-weight:500}
+.d-tbl tr:last-child td{border-bottom:none}
+.d-tbl tr:hover td{background:var(--ink3)}
+.d-badge{font-family:var(--fb);font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase}
+.db-red{background:var(--red-a);color:var(--red)}
+.db-green{background:rgba(34,197,94,.12);color:#4ade80}
+.db-amber{background:rgba(245,158,11,.12);color:#fbbf24}
+.db-grey{background:var(--haze);color:var(--fog)}
+.d-empty{text-align:center;padding:48px 20px}
+.d-empty-ico{font-size:36px;opacity:.22;margin-bottom:10px}
+.d-empty-t{font-family:var(--fb);font-size:14px;font-weight:700;color:var(--snow);margin-bottom:6px}
+.d-empty-s{font-size:12px;color:var(--fog);margin-bottom:16px}
+.d-btn{font-family:var(--fb);font-size:12px;font-weight:600;padding:9px 18px;border-radius:var(--rs);border:none;cursor:pointer;transition:all .14s;display:inline-flex;align-items:center;gap:6px}
+.d-btn-red{background:var(--red);color:var(--snow)}.d-btn-red:hover{background:var(--red2)}
+.d-btn-ghost{background:transparent;color:var(--fog);border:1px solid var(--bord2)}.d-btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.d-btn-sm{padding:6px 12px;font-size:11px}
+.d-btn:disabled{opacity:.4;cursor:not-allowed}
+.srch{background:var(--ink3);border:1px solid var(--bord2);border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:12px;padding:8px 12px;width:200px}
+.srch:focus{outline:none;border-color:var(--red)}
+.srch::placeholder{color:var(--mist)}
+
+/* Modals */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto;backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.mbox{background:var(--ink2);border:1px solid var(--bord2);border-radius:var(--r);padding:24px;width:640px;max-width:96vw;box-shadow:var(--sh2)}
+.mbox-t{font-family:var(--fh);font-size:28px;color:var(--snow);margin-bottom:4px;letter-spacing:.02em}
+.mbox-s{font-size:12px;color:var(--fog);margin-bottom:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.fg.full{grid-template-columns:1fr}.fg.g3{grid-template-columns:1fr 1fr 1fr}
+.flbl{font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fog);margin-bottom:5px}
+.finp{width:100%;background:var(--ink3);border:1px solid var(--bord2);border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:13px;padding:10px 13px;transition:border-color .15s}
+.finp:focus{outline:none;border-color:var(--red)}
+.finp::placeholder{color:var(--mist)}
+.finp option{background:var(--ink2)}
+.msec{font-family:var(--fb);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin:14px 0 9px;border-top:1px solid var(--border);padding-top:13px}
+.mact{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* Score buttons */
+.sc-grid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.sc-lbl{font-size:12px;color:var(--fog)}
+.sc-btns{display:flex;gap:4px}
+.sc-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--bord2);background:var(--ink3);color:var(--mist);font-family:var(--fb);font-size:12px;font-weight:700;cursor:pointer;transition:all .14s;display:flex;align-items:center;justify-content:center}
+.sc-btn.on{background:var(--red);border-color:var(--red);color:var(--snow)}
+
+/* Profile tabs */
+.ptabs{display:flex;gap:3px;margin-bottom:16px;background:var(--ink2);border-radius:var(--rs);padding:4px;flex-wrap:wrap;border:1px solid var(--border)}
+.ptab{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:6px;cursor:pointer;color:var(--fog);transition:all .14s}
+.ptab.on{background:var(--red);color:var(--snow);box-shadow:0 2px 10px rgba(220,38,38,.25)}
+.ptab-c{display:none}.ptab-c.on{display:block}
+
+/* Misc portal */
+.att-p{color:#4ade80;font-weight:600}.att-l{color:#fbbf24;font-weight:600}.att-a{color:var(--red);font-weight:600}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--snow);color:var(--ink);border-radius:var(--rs);padding:11px 18px;font-size:13px;font-weight:600;opacity:0;transform:translateY(6px);transition:all .22s;z-index:500;pointer-events:none;font-family:var(--fb);box-shadow:var(--sh2)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.err{background:var(--red);color:var(--snow)}
+.saving{position:fixed;top:16px;right:16px;background:var(--red);color:var(--snow);border-radius:20px;padding:5px 14px;font-size:11px;font-family:var(--fb);font-weight:700;opacity:0;transition:opacity .2s;z-index:200;pointer-events:none;text-transform:uppercase;letter-spacing:.06em}
+.saving.show{opacity:1}
+/* plan cards for modal */
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.pm-c{background:var(--ink3);border:2px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .18s;text-align:center}
+.pm-c:hover{border-color:var(--red);background:var(--red-a)}
+.pm-c.sel{border-color:var(--red);background:var(--red-a)}
+.pm-c-name{font-family:var(--fh);font-size:18px;color:var(--snow);line-height:1}
+.pm-c-per{font-size:10px;color:var(--fog);text-transform:uppercase;letter-spacing:.08em;margin:4px 0;font-weight:600}
+.pm-c-price{font-family:var(--fh);font-size:24px;color:var(--red)}
+/* Pending reg rows */
+.preg-row{background:var(--ink3);border:1px solid var(--border);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px}
+@media(max-width:1100px){.d-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){#portal-app{flex-direction:column}.app-sidebar{position:static;width:100%;height:auto}.g2,.g3{grid-template-columns:1fr}.d-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.d-cards{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.fg.g3{grid-template-columns:1fr}.preg-grid{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}.pm-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<div class="saving" id="saving">SAVING</div>
+
+<!-- ══════════════════════════════════════
+     VIEW: WEBSITE
+══════════════════════════════════════ -->
+<div id="view-website" class="view on">
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="scrollTo('#home')">IBEX <span>FC</span></div>
+    <div class="nav-links">
+      <div class="nav-link" onclick="scrollTo('#about')">About</div>
+      <div class="nav-link" onclick="scrollTo('#programs')">Programs</div>
+      <div class="nav-link" onclick="scrollTo('#coaches')">Coaches</div>
+      <div class="nav-link" onclick="scrollTo('#facilities')">Facilities</div>
+      <div class="nav-link" onclick="scrollTo('#contact')">Contact</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="nav-portal-btn" onclick="showPortalAuth()">Sign In</button>
+      <button class="nav-cta" onclick="showView('portal-register')">Register Player</button>
+      <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="nav-logo" style="font-size:36px;margin-bottom:20px">IBEX <span>FC</span></div>
+  <div class="nav-link" onclick="scrollTo('#about');toggleMobile()">About</div>
+  <div class="nav-link" onclick="scrollTo('#programs');toggleMobile()">Programs</div>
+  <div class="nav-link" onclick="scrollTo('#coaches');toggleMobile()">Coaches</div>
+  <div class="nav-link" onclick="scrollTo('#facilities');toggleMobile()">Facilities</div>
+  <div class="nav-link" onclick="scrollTo('#contact');toggleMobile()">Contact</div>
+  <button class="nav-cta" style="width:fit-content;margin-top:20px;font-size:15px;padding:14px 32px" onclick="showView('portal-register');toggleMobile()">Register Player</button>
+  <button class="btn-secondary" style="width:fit-content;font-size:14px" onclick="showPortalAuth();toggleMobile()">Sign In to Portal</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Addis Ababa, Ethiopia</div>
+    <h1 class="hero-title">
+      Develop<br>
+      <span class="red">The Next</span><br>
+      <span class="italic">Generation</span>
+    </h1>
+    <p class="hero-sub">Ibex Football Academy is building Ethiopia's finest youth footballers — through elite coaching, structured development, and a culture of excellence.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showView('portal-register')">Register Your Child</button>
+      <button class="btn-secondary" onclick="scrollTo('#about')">Learn More</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">Players Enrolled</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Age Groups</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">2025</div>
+        <div class="hero-stat-label">Founded</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-dark" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">Built For <span class="red">Ethiopian</span> Football</h2>
+      <div class="about-body">
+        <p>Ibex Football Academy was founded in 2025 with a single, clear mission: to create a <strong>world-class development pathway</strong> for young Ethiopian footballers right here in Addis Ababa.</p>
+        <p>We believe Ethiopia has the talent. What we're building is the <strong>system, the structure, and the coaching</strong> to unlock it — one player at a time.</p>
+        <p>From age 8 to 14, our players train in a carefully designed curriculum that develops them <strong>technically, tactically, physically, and mentally</strong>.</p>
+      </div>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-ico">⚽</div><div class="pillar-title">Technical</div><div class="pillar-body">Ball mastery, passing, shooting — the fundamentals built right.</div></div>
+        <div class="pillar"><div class="pillar-ico">🧠</div><div class="pillar-title">Tactical</div><div class="pillar-body">Game intelligence, positioning, decision-making under pressure.</div></div>
+        <div class="pillar"><div class="pillar-ico">💪</div><div class="pillar-title">Physical</div><div class="pillar-body">Speed, agility, endurance developed for the modern game.</div></div>
+        <div class="pillar"><div class="pillar-ico">🔥</div><div class="pillar-title">Mental</div><div class="pillar-body">Resilience, leadership, discipline and love for the game.</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-img-box">
+        <div class="about-img-placeholder">⚽</div>
+      </div>
+      <div class="about-card-float">
+        <div class="about-card-num">50+</div>
+        <div class="about-card-label">Players & Growing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION MISSION VALUES -->
+<section class="section" id="vision">
+  <div class="section-header" style="text-align:center;max-width:600px;margin:0 auto 64px">
+    <div class="section-eyebrow" style="justify-content:center">What Drives Us</div>
+    <h2 class="section-title">Vision, Mission <span class="red">&amp;</span> Values</h2>
+  </div>
+  <div class="vm-grid">
+    <div class="vm-card">
+      <div class="vm-card-ico">🎯</div>
+      <div class="vm-card-title">Our Vision</div>
+      <div class="vm-card-body">To be Ethiopia's leading football academy — producing players who compete at the highest levels nationally and internationally, and who carry the values of excellence, integrity, and pride wherever they go.</div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-card-ico">🚀</div>
+      <div class="vm-card-title">Our Mission</div>
+      <div class="vm-card-body">To provide every young player with a structured, high-quality development environment — combining elite coaching, modern training methods, and a supportive community that believes in their potential.</div>
+    </div>
+    <div class="vm-card">
+      <div class="vm-card-ico">⭐</div>
+      <div class="vm-card-title">Our Values</div>
+      <div class="vm-card-body"><strong style="color:var(--snow)">Excellence</strong> — we demand the best from ourselves every day.<br><br><strong style="color:var(--snow)">Discipline</strong> — consistency builds champions.<br><br><strong style="color:var(--snow)">Unity</strong> — we grow together as a team and a community.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section section-dark" id="programs">
+  <div class="section-header">
+    <div class="section-eyebrow">Development Pathway</div>
+    <h2 class="section-title">Training <span class="red">Programs</span></h2>
+    <p class="section-sub">Four age-specific programs, each designed to develop players at the right stage of their journey.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-age">U8</div>
+      <div class="program-label">Ages 6–8</div>
+      <div class="program-details">Fun-first approach. Ball familiarity, movement, coordination and a love for the game.</div>
+      <div class="program-tag">Beginners</div>
+    </div>
+    <div class="program-card">
+      <div class="program-age">U10</div>
+      <div class="program-label">Ages 9–10</div>
+      <div class="program-details">Technical foundations. Dribbling, first touch, small-sided games and teamwork.</div>
+      <div class="program-tag">Foundation</div>
+    </div>
+    <div class="program-card">
+      <div class="program-age">U12</div>
+      <div class="program-label">Ages 11–12</div>
+      <div class="program-details">Tactical introduction. Positions, formations, pressing and building play.</div>
+      <div class="program-tag">Development</div>
+    </div>
+    <div class="program-card">
+      <div class="program-age">U14</div>
+      <div class="program-label">Ages 13–14</div>
+      <div class="program-details">Advanced training. Match analysis, physical conditioning and competitive matches.</div>
+      <div class="program-tag">Performance</div>
+    </div>
+  </div>
+  <!-- Training Plans -->
+  <div style="margin-top:60px">
+    <div class="section-eyebrow" style="margin-bottom:24px">Training Plans & Fees</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <div class="vm-card" style="text-align:center">
+        <div style="font-family:var(--fh);font-size:42px;color:var(--red);margin-bottom:8px">3,000</div>
+        <div style="font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:4px">ETB / Month</div>
+        <div style="font-family:var(--fh);font-size:18px;color:var(--snow);margin-bottom:10px">2 Days/Week</div>
+        <div style="font-size:13px;color:var(--fog)">1 Month Plan</div>
+      </div>
+      <div class="vm-card" style="text-align:center">
+        <div style="font-family:var(--fh);font-size:42px;color:var(--red);margin-bottom:8px">6,000</div>
+        <div style="font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:4px">ETB / 2 Months</div>
+        <div style="font-family:var(--fh);font-size:18px;color:var(--snow);margin-bottom:10px">2 Days/Week</div>
+        <div style="font-size:13px;color:var(--fog)">2 Month Plan</div>
+      </div>
+      <div class="vm-card" style="text-align:center;border-color:var(--red)">
+        <div style="font-family:var(--fh);font-size:42px;color:var(--red);margin-bottom:8px">4,500</div>
+        <div style="font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:4px">ETB / Month</div>
+        <div style="font-family:var(--fh);font-size:18px;color:var(--snow);margin-bottom:10px">3 Days/Week</div>
+        <div style="font-size:13px;color:var(--fog)">1 Month Plan</div>
+        <div style="margin-top:10px;background:var(--red);color:var(--snow);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;font-family:var(--fb);letter-spacing:.04em">POPULAR</div>
+      </div>
+      <div class="vm-card" style="text-align:center">
+        <div style="font-family:var(--fh);font-size:42px;color:var(--red);margin-bottom:8px">9,000</div>
+        <div style="font-family:var(--fb);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:4px">ETB / 2 Months</div>
+        <div style="font-family:var(--fh);font-size:18px;color:var(--snow);margin-bottom:10px">3 Days/Week</div>
+        <div style="font-size:13px;color:var(--fog)">2 Month Plan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="section" id="coaches">
+  <div class="section-header">
+    <div class="section-eyebrow">Our Staff</div>
+    <h2 class="section-title">The <span class="red">Coaching</span> Team</h2>
+    <p class="section-sub">Led by experienced, passionate coaches committed to developing every player to their full potential.</p>
+  </div>
+  <div class="coaches-grid">
+    <div class="coach-card">
+      <div class="coach-photo">
+        <div class="coach-photo-placeholder">YT</div>
+        <div class="coach-photo-overlay"></div>
+      </div>
+      <div class="coach-info">
+        <div class="coach-name">Yohannes Tadesse</div>
+        <div class="coach-role">Founder & Head Coach</div>
+        <div class="coach-bio">Dynamic football coach with international playing experience in Sweden and China. Former captain with extensive youth development expertise and CAF coaching certification.</div>
+        <div class="coach-tags">
+          <span class="coach-tag">CAF License</span>
+          <span class="coach-tag">Tactical Analysis</span>
+          <span class="coach-tag">Youth Development</span>
+        </div>
+      </div>
+    </div>
+    <div class="coach-card">
+      <div class="coach-photo">
+        <div class="coach-photo-placeholder">AC</div>
+        <div class="coach-photo-overlay"></div>
+      </div>
+      <div class="coach-info">
+        <div class="coach-name">Assistant Coach</div>
+        <div class="coach-role">Technical Coach — U8 &amp; U10</div>
+        <div class="coach-bio">Specializing in technical development for younger age groups. Expert in creating a fun, high-quality learning environment for beginners.</div>
+        <div class="coach-tags">
+          <span class="coach-tag">Technical Skills</span>
+          <span class="coach-tag">U8 Specialist</span>
+        </div>
+      </div>
+    </div>
+    <div class="coach-card">
+      <div class="coach-photo">
+        <div class="coach-photo-placeholder">AC</div>
+        <div class="coach-photo-overlay"></div>
+      </div>
+      <div class="coach-info">
+        <div class="coach-name">Assistant Coach</div>
+        <div class="coach-role">Performance Coach — U12 &amp; U14</div>
+        <div class="coach-bio">Focused on physical conditioning and tactical development for the older age groups. Prepares players for competitive football.</div>
+        <div class="coach-tags">
+          <span class="coach-tag">Performance</span>
+          <span class="coach-tag">Conditioning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="section section-dark" id="facilities">
+  <div class="section-header">
+    <div class="section-eyebrow">Where We Train</div>
+    <h2 class="section-title">Training <span class="red">Facilities</span></h2>
+    <p class="section-sub">Our players train in quality facilities designed to support their development at every level.</p>
+  </div>
+  <div class="facilities-grid">
+    <div class="facility-card"><div class="facility-ico-wrap">🏟️</div><div class="facility-body"><div class="facility-name">Training Ground</div><div class="facility-desc">Full-size and small-sided pitches in Addis Ababa — maintained for year-round training sessions.</div></div></div>
+    <div class="facility-card"><div class="facility-ico-wrap">🏋️</div><div class="facility-body"><div class="facility-name">Fitness Area</div><div class="facility-desc">Dedicated space for physical conditioning, agility training and warm-up routines.</div></div></div>
+    <div class="facility-card"><div class="facility-ico-wrap">📊</div><div class="facility-body"><div class="facility-name">Video Analysis</div><div class="facility-desc">Match and training analysis through Once Sport — coaches review performance with players.</div></div></div>
+    <div class="facility-card"><div class="facility-ico-wrap">🩺</div><div class="facility-body"><div class="facility-name">Medical Support</div><div class="facility-desc">First aid provision at all training sessions and matches. Player medical records maintained securely.</div></div></div>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<div class="join-section">
+  <h2 class="join-title">Ready To<br>Join Ibex?</h2>
+  <p class="join-sub">Take the first step. Register your child today and become part of a football family committed to excellence.</p>
+  <button class="join-btn" onclick="showView('portal-register')">Register Now — It Takes 5 Minutes</button>
+</div>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Contact <span class="red">Us</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item"><div class="contact-ico">📍</div><div><div class="contact-label">Location</div><div class="contact-value">Addis Ababa, Ethiopia</div></div></div>
+      <div class="contact-item"><div class="contact-ico">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+251 97 296 6444</div><div class="contact-value" style="margin-top:4px">+251 97 701 3236</div></div></div>
+      <div class="contact-item"><div class="contact-ico">✉️</div><div><div class="contact-label">Email</div><div class="contact-value">yohannestad10@gmail.com</div></div></div>
+      <div class="contact-item"><div class="contact-ico">🕐</div><div><div class="contact-label">Training Hours</div><div class="contact-value">Mon, Wed, Fri / Tue, Thu</div><div class="contact-value" style="margin-top:4px;font-size:13px;color:var(--fog)">Morning & Afternoon Sessions</div></div></div>
+    </div>
+    <div class="contact-form">
+      <div class="contact-form-title">Send a Message</div>
+      <input class="cf-input" placeholder="Your name">
+      <input class="cf-input" placeholder="Phone number or email">
+      <textarea class="cf-input" placeholder="Your message..." rows="4" style="resize:vertical"></textarea>
+      <button class="cf-submit" onclick="toast2('Message sent! We will contact you soon.')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">IBEX <span>FC</span></div>
+    <div class="footer-copy">© 2025 Ibex Football Academy. All rights reserved.</div>
+    <div class="footer-links">
+      <div class="footer-link" onclick="showPortalAuth()">Staff Portal</div>
+      <div class="footer-link" onclick="showView('portal-register')">Register</div>
+      <div class="footer-link" onclick="scrollTo('#contact')">Contact</div>
+    </div>
+  </div>
+</footer>
+</div><!-- end view-website -->
+
+<!-- ══════════════════════════════════════
+     VIEW: PORTAL AUTH
+══════════════════════════════════════ -->
+<div id="view-portal-auth" class="view">
+  <div class="portal-auth">
+    <div class="pa-left">
+      <div class="pa-orb"></div>
+      <div class="pa-logo">IBEX <span>FC</span></div>
+      <div class="pa-tagline">Player Development Portal</div>
+      <div class="pa-badge">⚽ Football Academy</div>
+      <div class="pa-features">
+        <div class="pa-feature"><div class="pa-feature-ico">📊</div>Track player development & progress</div>
+        <div class="pa-feature"><div class="pa-feature-ico">✅</div>Log attendance & assessments</div>
+        <div class="pa-feature"><div class="pa-feature-ico">👨‍👩‍👧</div>Parents view their child's profile</div>
+        <div class="pa-feature"><div class="pa-feature-ico">⚽</div>Match reports & performance data</div>
+      </div>
+    </div>
+    <div class="pa-right">
+      <div style="margin-bottom:12px">
+        <button class="d-btn d-btn-ghost d-btn-sm" onclick="backToWebsite()" style="margin-bottom:20px">← Back to Website</button>
+        <div class="pa-form-title">Sign In</div>
+        <div class="pa-form-sub">Access the academy management portal</div>
+      </div>
+
+      <!-- Register big button -->
+      <button class="reg-hero-btn" onclick="showView('portal-register')">
+        <div class="reg-hero-btn-ico">⚽</div>
+        <div style="flex:1">
+          <div class="reg-hero-btn-t">Register New Player</div>
+          <div class="reg-hero-btn-s">For parents & new members</div>
+        </div>
+        <div class="reg-hero-btn-arr">›</div>
+      </button>
+
+      <div class="p-div">Staff & Parent Login</div>
+
+      <div class="staff-login-card">
+        <div class="slc-header">
+          <div class="slc-title">Select your account</div>
+          <div class="slc-sub">Admins, coaches and parents</div>
+        </div>
+        <div class="slc-body">
+          <div id="portal-user-list"></div>
+          <div id="portal-username-prompt" style="display:none;text-align:center;margin-top:4px">
+            <button class="u-link-btn" onclick="showUsernameLoginForm()">Login with username (coaches & parents) →</button>
+          </div>
+
+          <div id="portal-login-form" style="display:none">
+            <div class="pf"><div class="pl">Signing in as</div>
+              <div style="font-family:var(--fb);font-size:15px;font-weight:700;color:var(--snow);padding:5px 0" id="portal-login-name"></div>
+            </div>
+            <div class="pf"><div class="pl">Password</div><input class="pi" type="password" id="portal-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doPortalLogin()"></div>
+            <div class="perr" id="portal-err"></div>
+            <button class="p-btn" onclick="doPortalLogin()">Enter Portal</button>
+            <button class="p-link" onclick="showPortalUserList()">← Back</button>
+          </div>
+
+          <div id="portal-uname-form" style="display:none">
+            <div class="pf"><div class="pl">Username</div><input class="pi" id="portal-uname-inp" placeholder="Your username"></div>
+            <div class="pf"><div class="pl">Password</div><input class="pi" type="password" id="portal-uname-pass" placeholder="Your password" onkeydown="if(event.key==='Enter')doUsernameLogin()"></div>
+            <div class="perr" id="portal-uname-err"></div>
+            <button class="p-btn" onclick="doUsernameLogin()">Sign In</button>
+            <button class="p-link" onclick="showPortalUserList()">← Back</button>
+          </div>
+
+          <div id="portal-no-users" style="display:none;text-align:center;padding:16px 0">
+            <div style="font-size:12px;color:var(--fog);margin-bottom:12px">No accounts yet.</div>
+            <button class="p-btn" onclick="showFirstAdminForm()">Create Admin Account</button>
+          </div>
+
+          <!-- First admin creation (hidden) -->
+          <div id="portal-first-admin" style="display:none">
+            <div class="pf"><div class="pl">Full Name</div><input class="pi" id="fa-name" placeholder="Your full name"></div>
+            <div class="pf"><div class="pl">Password</div><input class="pi" type="password" id="fa-pass" placeholder="Choose a password"></div>
+            <div class="pf"><div class="pl">Confirm</div><input class="pi" type="password" id="fa-pass2" placeholder="Repeat password" onkeydown="if(event.key==='Enter')createFirstAdmin()"></div>
+            <div class="perr" id="fa-err"></div>
+            <button class="p-btn" id="fa-btn" onclick="createFirstAdmin()">Create Admin Account</button>
+            <button class="p-link" onclick="document.getElementById('portal-first-admin').style.display='none';document.getElementById('portal-no-users').style.display='block'">← Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEW: REGISTRATION
+══════════════════════════════════════ -->
+<div id="view-portal-register" class="view">
+  <div id="portal-register">
+    <div class="preg-bar">
+      <button class="preg-back" onclick="backToWebsite()">‹</button>
+      <div>
+        <div class="preg-bar-t">Player Registration</div>
+        <div class="preg-bar-s">IBEX FC Football Academy</div>
+      </div>
+    </div>
+    <div class="preg-body">
+      <div id="preg-form-wrap">
+        <div class="preg-card">
+          <div class="preg-card-title">👤 Child's Personal Info</div>
+          <div class="preg-grid">
+            <div><div class="preg-lbl">First Name *</div><input class="preg-inp" id="pub-fname" placeholder="First name"></div>
+            <div><div class="preg-lbl">Last Name *</div><input class="preg-inp" id="pub-lname" placeholder="Last name"></div>
+            <div><div class="preg-lbl">Date of Birth *</div><input class="preg-inp" type="date" id="pub-dob"></div>
+            <div><div class="preg-lbl">Gender</div><select class="preg-inp" id="pub-gender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+            <div><div class="preg-lbl">Position</div><select class="preg-inp" id="pub-position"><option value="Goalkeeper">Goalkeeper</option><option value="Defender">Defender</option><option value="Midfielder">Midfielder</option><option value="Forward">Forward</option></select></div>
+            <div><div class="preg-lbl">Preferred Foot</div><select class="preg-inp" id="pub-foot"><option value="Right">Right</option><option value="Left">Left</option><option value="Both">Both</option></select></div>
+          </div>
+        </div>
+        <div class="preg-card">
+          <div class="preg-card-title">🏫 School Information</div>
+          <div class="preg-grid">
+            <div><div class="preg-lbl">School Name</div><input class="preg-inp" id="pub-school" placeholder="School name"></div>
+            <div><div class="preg-lbl">Grade</div><input class="preg-inp" id="pub-grade" placeholder="e.g. Grade 8"></div>
+          </div>
+        </div>
+        <div class="preg-card">
+          <div class="preg-card-title">👨‍👩‍👧 Parent / Guardian</div>
+          <div class="preg-grid">
+            <div><div class="preg-lbl">Parent Full Name *</div><input class="preg-inp" id="pub-pname" placeholder="Parent full name"></div>
+            <div><div class="preg-lbl">Phone Number *</div><input class="preg-inp" id="pub-pphone" placeholder="+251..."></div>
+            <div style="grid-column:span 2"><div class="preg-lbl">Email (optional)</div><input class="preg-inp" id="pub-pemail" placeholder="parent@email.com" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="preg-card">
+          <div class="preg-card-title">🏥 Medical & Emergency</div>
+          <div class="preg-grid">
+            <div><div class="preg-lbl">Known Injuries</div><input class="preg-inp" id="pub-injuries" placeholder="None (or describe)"></div>
+            <div><div class="preg-lbl">Allergies</div><input class="preg-inp" id="pub-allergies" placeholder="None (or describe)"></div>
+            <div><div class="preg-lbl">Asthma</div><select class="preg-inp" id="pub-asthma"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+            <div><div class="preg-lbl">Emergency Contact *</div><input class="preg-inp" id="pub-emergency" placeholder="Name & phone number"></div>
+          </div>
+        </div>
+        <div class="preg-card">
+          <div class="preg-card-title">💳 Choose Training Plan *</div>
+          <div class="plan-grid">
+            <div class="plan-c" id="plan-a" onclick="selectPlan('3days-1month','3 Days/Week — 1 Month','4,500 ETB',4500)">
+              <div class="plan-c-name">3 Days / Week</div><div class="plan-c-period">1 Month</div><div class="plan-c-price">4,500 ETB</div>
+            </div>
+            <div class="plan-c" id="plan-b" onclick="selectPlan('3days-2months','3 Days/Week — 2 Months','9,000 ETB',9000)">
+              <div class="plan-c-name">3 Days / Week</div><div class="plan-c-period">2 Months</div><div class="plan-c-price">9,000 ETB</div>
+            </div>
+            <div class="plan-c" id="plan-c" onclick="selectPlan('2days-1month','2 Days/Week — 1 Month','3,000 ETB',3000)">
+              <div class="plan-c-name">2 Days / Week</div><div class="plan-c-period">1 Month</div><div class="plan-c-price">3,000 ETB</div>
+            </div>
+            <div class="plan-c" id="plan-d" onclick="selectPlan('2days-2months','2 Days/Week — 2 Months','6,000 ETB',6000)">
+              <div class="plan-c-name">2 Days / Week</div><div class="plan-c-period">2 Months</div><div class="plan-c-price">6,000 ETB</div>
+            </div>
+          </div>
+          <div id="plan-err" style="font-size:11px;color:var(--red);margin-top:8px;min-height:14px;font-weight:500"></div>
+        </div>
+        <div id="pub-err" style="font-size:12px;color:var(--red);margin-bottom:10px;font-weight:500"></div>
+        <button id="pub-submit-btn" onclick="submitRegistration()" class="preg-submit">Submit Registration →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEW: PAYMENT
+══════════════════════════════════════ -->
+<div id="view-portal-payment" class="view">
+  <div id="portal-payment">
+    <div class="pay-bar">
+      <div><div style="font-family:var(--fh);font-size:28px;color:var(--snow);letter-spacing:.02em">Payment Details</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:3px;font-family:var(--fb)">Complete your registration</div></div>
+    </div>
+    <div class="pay-body">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="width:60px;height:60px;background:rgba(34,197,94,.12);border:2px solid rgba(34,197,94,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px">✓</div>
+        <div style="font-family:var(--fh);font-size:28px;color:var(--snow);letter-spacing:.03em">Registration Submitted!</div>
+        <div style="font-size:13px;color:var(--fog);margin-top:5px">Please complete your payment below to secure your child's place.</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-card-header"><div class="pay-card-ht">IBEX FC — Payment Details</div><div style="font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.65)">CBE</div></div>
+        <div class="pay-card-body">
+          <div class="pay-row"><div class="pay-row-l">Bank</div><div class="pay-row-v">Commercial Bank of Ethiopia</div></div>
+          <div class="pay-row"><div class="pay-row-l">Account Name</div><div class="pay-row-v">Yohannes Tadesse Mehari</div></div>
+          <div class="pay-row"><div class="pay-row-l">Account Number</div><div class="pay-row-v mono">1000424877682</div></div>
+          <div class="pay-row"><div class="pay-row-l">Plan</div><div class="pay-row-v" id="pay-plan-display">—</div></div>
+          <div class="pay-row"><div class="pay-row-l">Amount</div><div class="pay-row-v big" id="pay-amount-display">—</div></div>
+          <div class="pay-row"><div class="pay-row-l">Reference Code</div><div class="pay-row-v" style="font-family:var(--fh);font-size:20px;letter-spacing:.1em;background:var(--ink3);padding:6px 14px;border-radius:var(--rs);border:1px solid var(--bord2)" id="pay-ref-display">—</div></div>
+        </div>
+      </div>
+      <div class="pay-note">⚠️ <strong style="color:var(--snow)">Important:</strong> Use your reference code when making the transfer. After paying, upload your receipt screenshot below.</div>
+      <div class="pay-contact" style="margin-top:14px">
+        <div class="pay-contact-t">Academy Contact</div>
+        <div class="pay-phone">📞 +251 97 296 6444</div>
+        <div class="pay-phone">📞 +251 97 701 3236</div>
+      </div>
+      <div class="preg-card" style="margin-top:14px">
+        <div class="preg-card-title">📸 Upload Payment Screenshot</div>
+        <div style="font-size:12px;color:var(--fog);margin-bottom:12px">Take a screenshot of your bank transfer receipt and upload it here.</div>
+        <input type="file" id="pay-file" accept="image/*" style="display:none" onchange="previewPaymentFile(this)">
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('pay-file').click()">
+          <div style="font-size:28px;margin-bottom:8px">📸</div>
+          <div style="font-size:12px;color:var(--fog)">Tap to upload screenshot</div>
+          <div style="font-size:10px;color:var(--mist);margin-top:3px">JPG, PNG accepted</div>
+        </div>
+      </div>
+      <button id="pay-confirm-btn" onclick="confirmPayment()" class="pay-submit">Confirm & Submit Payment Proof</button>
+      <div style="text-align:center;font-size:11px;color:var(--fog)">Your registration will be confirmed within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEW: THANK YOU
+══════════════════════════════════════ -->
+<div id="view-portal-thankyou" class="view">
+  <div id="portal-thankyou">
+    <div class="ty-box">
+      <div class="ty-ico">⚽</div>
+      <div class="ty-title">ALL DONE!</div>
+      <div class="ty-sub">Your registration has been submitted. We will review your payment and confirm within <strong>24 hours</strong>. The academy will contact you on the phone number you provided.</div>
+      <div class="ty-details" id="ty-details"></div>
+      <button onclick="backToWebsite()" class="pay-submit">← Back to Website</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEW: PORTAL APP (Dashboards)
+══════════════════════════════════════ -->
+<div id="view-portal-app" class="view">
+<div id="portal-app">
+  <aside class="app-sidebar">
+    <div class="app-brand" onclick="backToWebsite()">
+      <div><div class="app-brand-logo">IBEX <span>FC</span></div><div class="app-brand-sub">Portal</div></div>
+    </div>
+    <div class="app-user">
+      <div class="app-user-av" id="app-av">?</div>
+      <div><div class="app-user-name" id="app-name">User</div><div class="app-user-role" id="app-role">Role</div></div>
+    </div>
+    <div class="app-nav-grp" id="nav-admin-section">
+      <div class="app-nav-lbl">Admin</div>
+      <div class="app-nav-item on" onclick="appNav('dashboard',this)" id="ni-dash"><span class="app-nav-ico">📊</span>Dashboard</div>
+      <div class="app-nav-item" onclick="appNav('players',this)" id="ni-players"><span class="app-nav-ico">👥</span>Players</div>
+      <div class="app-nav-item" onclick="appNav('teams',this)" id="ni-teams"><span class="app-nav-ico">🏟️</span>Teams</div>
+      <div class="app-nav-item" onclick="appNav('coaches',this)" id="ni-coaches"><span class="app-nav-ico">👨‍🏫</span>Coaches</div>
+      <div class="app-nav-item" onclick="appNav('agegroups',this)" id="ni-age"><span class="app-nav-ico">📋</span>Age Groups</div>
+      <div class="app-nav-item" onclick="appNav('pending',this)" id="ni-pending"><span class="app-nav-ico">🔔</span>Pending <span id="pending-badge" style="display:none;background:var(--red);color:var(--snow);font-size:9px;padding:1px 6px;border-radius:10px;margin-left:4px;font-family:var(--fb);font-weight:700">0</span></div>
+      <div class="app-nav-item" onclick="appNav('parents',this)" id="ni-parents"><span class="app-nav-ico">👨‍👩‍👧</span>Parents</div>
+    </div>
+    <div class="app-nav-grp">
+      <div class="app-nav-lbl">Coaching</div>
+      <div class="app-nav-item" onclick="appNav('attendance',this)" id="ni-att"><span class="app-nav-ico">✅</span>Attendance</div>
+      <div class="app-nav-item" onclick="appNav('assessment',this)" id="ni-assess"><span class="app-nav-ico">⭐</span>Assessments</div>
+      <div class="app-nav-item" onclick="appNav('matches',this)" id="ni-matches"><span class="app-nav-ico">⚽</span>Match Reports</div>
+    </div>
+    <div class="app-sidebar-foot">
+      <button class="app-logout" onclick="portalLogout()">← Sign Out</button>
+    </div>
+  </aside>
+  <main style="flex:1;min-width:0;overflow:hidden;background:var(--ink)">
+    <div class="app-topbar">
+      <div class="app-topbar-title" id="app-page-title">Dashboard</div>
+      <div class="app-topbar-r" id="app-topbar-actions"></div>
+    </div>
+    <!-- DASHBOARD -->
+    <div id="sec-dashboard" class="app-sec on">
+      <div class="d-cards" id="dash-stats"></div>
+      <div class="g2">
+        <div class="d-panel"><div class="d-ptitle">Recent Players</div><div id="dash-players"></div></div>
+        <div class="d-panel"><div class="d-ptitle">Teams Overview</div><div id="dash-teams"></div></div>
+      </div>
+      <div class="d-panel"><div class="d-ptitle">Recent Attendance</div><div id="dash-att"></div></div>
+    </div>
+    <!-- PLAYERS -->
+    <div id="sec-players" class="app-sec">
+      <div id="player-list-view">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <input class="srch" id="player-srch" placeholder="Search players..." oninput="filterPlayers(this.value)">
+          <select class="srch" id="player-team-filter" onchange="filterPlayers(document.getElementById('player-srch').value)" style="width:160px"><option value="">All Teams</option></select>
+        </div>
+        <div id="players-table"></div>
+      </div>
+      <div id="player-profile-view" style="display:none">
+        <button class="d-btn d-btn-ghost d-btn-sm" onclick="showPlayerList()" style="margin-bottom:16px">← Back</button>
+        <div id="player-profile-content"></div>
+      </div>
+    </div>
+    <!-- TEAMS -->
+    <div id="sec-teams" class="app-sec"><div id="teams-content"></div></div>
+    <!-- COACHES -->
+    <div id="sec-coaches" class="app-sec"><div id="coaches-content"></div></div>
+    <!-- AGE GROUPS -->
+    <div id="sec-agegroups" class="app-sec"><div id="agegroups-content"></div></div>
+    <!-- PENDING -->
+    <div id="sec-pending" class="app-sec"><div id="pending-content"></div></div>
+    <!-- PARENTS -->
+    <div id="sec-parents" class="app-sec"><div id="parents-content"></div></div>
+    <!-- ATTENDANCE -->
+    <div id="sec-attendance" class="app-sec"><div id="att-content"></div></div>
+    <!-- ASSESSMENT -->
+    <div id="sec-assessment" class="app-sec"><div id="assess-content"></div></div>
+    <!-- MATCHES -->
+    <div id="sec-matches" class="app-sec"><div id="matches-content"></div></div>
+  </main>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+<!-- PLAYER MODAL -->
+<div class="modal" id="modalPlayer">
+  <div class="mbox">
+    <div class="mbox-t" id="mp-t">Register Player</div>
+    <div class="mbox-s">Fill in all available information.</div>
+    <div class="msec" style="border-top:none;padding-top:0;margin-top:0">Personal Info</div>
+    <div class="fg">
+      <div><div class="flbl">First Name *</div><input class="finp" id="p-fname" placeholder="First name"></div>
+      <div><div class="flbl">Last Name *</div><input class="finp" id="p-lname" placeholder="Last name"></div>
+      <div><div class="flbl">Date of Birth</div><input class="finp" type="date" id="p-dob"></div>
+      <div><div class="flbl">Gender</div><select class="finp" id="p-gender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+    </div>
+    <div class="msec">Academy Info</div>
+    <div class="fg">
+      <div><div class="flbl">Age Group</div><select class="finp" id="p-ag"><option value="">Select</option></select></div>
+      <div><div class="flbl">Team</div><select class="finp" id="p-team"><option value="">Select</option></select></div>
+      <div><div class="flbl">Position</div><select class="finp" id="p-pos"><option value="Goalkeeper">Goalkeeper</option><option value="Defender">Defender</option><option value="Midfielder">Midfielder</option><option value="Forward">Forward</option></select></div>
+      <div><div class="flbl">Preferred Foot</div><select class="finp" id="p-foot"><option value="Right">Right</option><option value="Left">Left</option><option value="Both">Both</option></select></div>
+    </div>
+    <div class="msec">Parent / School</div>
+    <div class="fg">
+      <div><div class="flbl">Parent Name</div><input class="finp" id="p-pname" placeholder="Parent name"></div>
+      <div><div class="flbl">Parent Phone</div><input class="finp" id="p-pphone" placeholder="+251..."></div>
+      <div><div class="flbl">School</div><input class="finp" id="p-school" placeholder="School name"></div>
+      <div><div class="flbl">Grade</div><input class="finp" id="p-grade" placeholder="Grade"></div>
+    </div>
+    <div class="msec">Medical</div>
+    <div class="fg">
+      <div><div class="flbl">Injuries</div><input class="finp" id="p-injuries" placeholder="None"></div>
+      <div><div class="flbl">Allergies</div><input class="finp" id="p-allergies" placeholder="None"></div>
+      <div><div class="flbl">Asthma</div><select class="finp" id="p-asthma"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+      <div><div class="flbl">Emergency Contact</div><input class="finp" id="p-emergency" placeholder="Name & phone"></div>
+    </div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalPlayer')">Cancel</button>
+      <button class="d-btn d-btn-red" id="save-p-btn" onclick="savePlayer()">Save Player</button>
+    </div>
+  </div>
+</div>
+<!-- TEAM MODAL -->
+<div class="modal" id="modalTeam">
+  <div class="mbox" style="max-width:440px">
+    <div class="mbox-t">Create Team</div>
+    <div class="fg full">
+      <div><div class="flbl">Team Name *</div><input class="finp" id="t-name" placeholder="e.g. U12 Red"></div>
+      <div><div class="flbl">Age Group</div><select class="finp" id="t-ag"><option value="">Select</option></select></div>
+      <div><div class="flbl">Assign Coach</div><select class="finp" id="t-coach"><option value="">Select (optional)</option></select></div>
+    </div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalTeam')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveTeam()">Save Team</button>
+    </div>
+  </div>
+</div>
+<!-- AGE GROUP MODAL -->
+<div class="modal" id="modalAG">
+  <div class="mbox" style="max-width:380px">
+    <div class="mbox-t">Create Age Group</div>
+    <div class="fg full">
+      <div><div class="flbl">Name *</div><input class="finp" id="ag-name" placeholder="e.g. U16"></div>
+      <div><div class="flbl">Min Age</div><input class="finp" type="number" id="ag-min" placeholder="e.g. 13"></div>
+      <div><div class="flbl">Max Age</div><input class="finp" type="number" id="ag-max" placeholder="e.g. 16"></div>
+    </div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalAG')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveAG()">Save</button>
+    </div>
+  </div>
+</div>
+<!-- COACH MODAL -->
+<div class="modal" id="modalCoach">
+  <div class="mbox" style="max-width:440px">
+    <div class="mbox-t">Add Coach</div>
+    <div class="mbox-s">Set login credentials for a new coach.</div>
+    <div class="fg full">
+      <div><div class="flbl">Full Name *</div><input class="finp" id="co-name" placeholder="Coach full name"></div>
+      <div><div class="flbl">Username *</div><input class="finp" id="co-uname" placeholder="e.g. coach_dawit"></div>
+      <div><div class="flbl">Password *</div><input class="finp" id="co-pass" placeholder="Set a password"></div>
+      <div><div class="flbl">Assign Team</div><select class="finp" id="co-team"><option value="">Assign later</option></select></div>
+    </div>
+    <div style="background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.18);border-radius:var(--rs);padding:11px 14px;font-size:11px;color:var(--fog);margin-top:4px">Share the username and password with the coach.</div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalCoach')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveCoach()">Create Coach</button>
+    </div>
+  </div>
+</div>
+<!-- PARENT MODAL -->
+<div class="modal" id="modalParent">
+  <div class="mbox" style="max-width:440px">
+    <div class="mbox-t">Create Parent Account</div>
+    <div class="fg full">
+      <div><div class="flbl">Parent Name *</div><input class="finp" id="par-name" placeholder="Parent full name"></div>
+      <div><div class="flbl">Username *</div><input class="finp" id="par-uname" placeholder="e.g. parent_yonas"></div>
+      <div><div class="flbl">Password *</div><input class="finp" id="par-pass" placeholder="Set a password"></div>
+      <div><div class="flbl">Link to Player *</div><select class="finp" id="par-player"><option value="">Select player</option></select></div>
+    </div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalParent')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveParentAcc()">Create Account</button>
+    </div>
+  </div>
+</div>
+<!-- ATTENDANCE MODAL -->
+<div class="modal" id="modalAtt">
+  <div class="mbox" style="max-width:480px">
+    <div class="mbox-t">Log Attendance</div>
+    <div class="fg">
+      <div><div class="flbl">Date *</div><input class="finp" type="date" id="att-date"></div>
+      <div><div class="flbl">Session Type</div><select class="finp" id="att-type"><option value="Training">Training</option><option value="Match">Match</option></select></div>
+      <div><div class="flbl">Player *</div><select class="finp" id="att-player"><option value="">Select</option></select></div>
+      <div><div class="flbl">Status</div><select class="finp" id="att-status"><option value="Present">Present</option><option value="Late">Late</option><option value="Absent">Absent</option></select></div>
+      <div><div class="flbl">Minutes</div><input class="finp" type="number" id="att-mins" placeholder="90"></div>
+    </div>
+    <div><div class="flbl">Notes</div><textarea class="finp" id="att-notes" rows="2" placeholder="Optional notes..." style="resize:vertical"></textarea></div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalAtt')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveAtt()">Save</button>
+    </div>
+  </div>
+</div>
+<!-- ASSESSMENT MODAL -->
+<div class="modal" id="modalAssess">
+  <div class="mbox">
+    <div class="mbox-t">Technical Assessment</div>
+    <div class="mbox-s">Rate skills 1–5.</div>
+    <div class="fg">
+      <div><div class="flbl">Player *</div><select class="finp" id="as-player"><option value="">Select</option></select></div>
+      <div><div class="flbl">Date</div><input class="finp" type="date" id="as-date"></div>
+    </div>
+    <div class="msec">Technical Skills</div>
+    <div id="tech-score-grid"></div>
+    <div class="msec">Comment</div>
+    <textarea class="finp" id="as-comment" rows="3" placeholder="Coach comment..." style="resize:vertical"></textarea>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalAssess')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveAssessment()">Save</button>
+    </div>
+  </div>
+</div>
+<!-- MATCH MODAL -->
+<div class="modal" id="modalMatch">
+  <div class="mbox">
+    <div class="mbox-t">Match Report</div>
+    <div class="fg">
+      <div><div class="flbl">Player *</div><select class="finp" id="mr-player"><option value="">Select</option></select></div>
+      <div><div class="flbl">Date *</div><input class="finp" type="date" id="mr-date"></div>
+      <div><div class="flbl">Opponent *</div><input class="finp" id="mr-opp" placeholder="Opponent name"></div>
+      <div><div class="flbl">Position</div><select class="finp" id="mr-pos"><option value="Goalkeeper">Goalkeeper</option><option value="Defender">Defender</option><option value="Midfielder">Midfielder</option><option value="Forward">Forward</option></select></div>
+    </div>
+    <div class="fg g3">
+      <div><div class="flbl">Minutes</div><input class="finp" type="number" id="mr-mins" placeholder="90"></div>
+      <div><div class="flbl">Goals</div><input class="finp" type="number" id="mr-goals" placeholder="0"></div>
+      <div><div class="flbl">Assists</div><input class="finp" type="number" id="mr-ast" placeholder="0"></div>
+      <div><div class="flbl">Key Passes</div><input class="finp" type="number" id="mr-kp" placeholder="0"></div>
+      <div><div class="flbl">Tackles</div><input class="finp" type="number" id="mr-tack" placeholder="0"></div>
+      <div><div class="flbl">Rating (1-10)</div><input class="finp" type="number" id="mr-rating" placeholder="7" min="1" max="10"></div>
+    </div>
+    <div><div class="flbl">Feedback</div><textarea class="finp" id="mr-feedback" rows="3" placeholder="Performance feedback..." style="resize:vertical"></textarea></div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalMatch')">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveMatch()">Save Report</button>
+    </div>
+  </div>
+</div>
+<!-- DELETE MODAL -->
+<div class="modal" id="modalDel">
+  <div class="mbox" style="max-width:380px">
+    <div class="mbox-t">Confirm Delete</div>
+    <div id="del-msg" style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.25);border-radius:var(--rs);padding:13px;font-size:13px;color:var(--snow);margin-bottom:4px"></div>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeModal('modalDel')">Cancel</button>
+      <button class="d-btn d-btn-red" id="del-btn">Delete</button>
+    </div>
+  </div>
+</div>
+<!-- CREDS MODAL -->
+<div class="modal" id="modalCreds">
+  <div class="mbox" style="max-width:420px">
+    <div class="mbox-t" style="color:#4ade80" id="creds-title">Account Created</div>
+    <div class="mbox-s" id="creds-sub">Share these credentials.</div>
+    <div style="background:var(--ink3);border:1px solid var(--bord2);border-radius:var(--rs);padding:18px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--fog)">Username</div>
+        <div style="font-family:var(--fh);font-size:22px;color:var(--snow);letter-spacing:.06em" id="creds-uname">—</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0">
+        <div style="font-size:11px;color:var(--fog)">Password</div>
+        <div style="font-family:var(--fh);font-size:22px;color:var(--red);letter-spacing:.06em" id="creds-pass">—</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--fog);margin-bottom:14px">⚠️ Screenshot this — it will not be shown again.</div>
+    <div class="mact"><button class="d-btn d-btn-red" onclick="closeModal('modalCreds')">Done ✓</button></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  IBEX FC — FULL SYSTEM JAVASCRIPT
+// ═══════════════════════════════════════════════════════════════
+const COL = 'ibex_';
+const SKILLS = ['Ball Control','Passing','Dribbling','Shooting','First Touch'];
+let SESSION = null;
+let _cache = {players:[],teams:[],coaches:[],ageGroups:[],attendance:[],assessments:[],matches:[]};
+let _selUserId = null;
+let _editPlayerId = null;
+let _techScores = {};
+let _selPlan = null;
+let _currentRegId = null;
+let _payB64 = null;
+
+// ── HELPERS ──────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function hp(p){ let h=0; for(let i=0;i<p.length;i++) h=(Math.imul(31,h)+p.charCodeAt(i))|0; return h.toString(36); }
+function ini(n){ return (n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
+function fmtDate(d){ if(!d)return'—'; try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}catch{return d} }
+function calcAge(dob){ if(!dob)return'—'; return Math.floor((Date.now()-new Date(dob).getTime())/31557600000); }
+function openModal(id){ $(id).classList.add('open'); }
+function closeModal(id){ $(id).classList.remove('open'); }
+function toast(msg,err=false){ const t=$('toast'); t.textContent=msg; t.className='toast show'+(err?' err':''); setTimeout(()=>t.classList.remove('show'),2600); }
+function toast2(msg){ toast(msg); }
+function showSaving(){ const s=$('saving'); s.classList.add('show'); setTimeout(()=>s.classList.remove('show'),1800); }
+function waitFB(cb){ if(window._fbReady)cb(); else document.addEventListener('fb-ready',cb,{once:true}); }
+
+// ── VIEW MANAGER ─────────────────────────────────────────────
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  $('view-'+id)?.classList.add('on');
+  window.scrollTo(0,0);
+}
+function backToWebsite(){ showView('website'); }
+function showPortalAuth(){
+  showView('portal-auth');
+  loadPortalUserList();
+}
+
+// ── WEBSITE ──────────────────────────────────────────────────
+function scrollTo(hash){ document.querySelector(hash)?.scrollIntoView({behavior:'smooth'}); }
+function toggleMobile(){ $('mobile-menu').classList.toggle('open'); }
+
+// Scroll effect for nav
+window.addEventListener('scroll',()=>{
+  const nav=$('main-nav');
+  if(window.scrollY>60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ── PORTAL AUTH ───────────────────────────────────────────────
+async function loadPortalUserList(){
+  const list=$('portal-user-list');
+  list.innerHTML='<div style="font-size:11px;color:var(--fog);text-align:center;padding:12px 0">Loading...</div>';
+  try {
+    const snap=await window._FS.getDocs(window._FS.collection(window._db,COL+'users'));
+    const users=[];
+    snap.forEach(d=>{ const x=d.data(); if(!x.deleted)users.push({id:d.id,...x}); });
+    if(!users.length){
+      list.style.display='none';
+      $('portal-no-users').style.display='block';
+      return;
+    }
+    const admins=users.filter(u=>u.role==='admin');
+    const hasOthers=users.some(u=>u.role==='coach'||u.role==='parent');
+    const up=$('portal-username-prompt');
+    if(up) up.style.display=hasOthers?'block':'none';
+    list.innerHTML=admins.map(u=>`
+      <div class="u-item" onclick="selectPortalUser('${u.id}','${(u.name||'').replace(/'/g,"\\'")}')">
+        <div class="u-av">${ini(u.name)}</div>
+        <div><div class="u-name">${u.name||'Unknown'}</div><div class="u-role">${u.role}</div></div>
+        <div class="u-arrow">›</div>
+      </div>`).join('');
+  } catch(e){
+    list.innerHTML='<div style="font-size:11px;color:var(--red);text-align:center;padding:12px 0">Cannot connect. Check Firebase.</div>';
+  }
+}
+
+function selectPortalUser(id,name){
+  _selUserId=id;
+  $('portal-user-list').style.display='none';
+  const up=$('portal-username-prompt'); if(up) up.style.display='none';
+  $('portal-login-form').style.display='block';
+  $('portal-login-name').textContent=name;
+  $('portal-pass').value='';
+  $('portal-err').textContent='';
+  $('portal-pass').focus();
+}
+
+function showPortalUserList(){
+  $('portal-user-list').style.display='block';
+  $('portal-login-form').style.display='none';
+  $('portal-uname-form').style.display='none';
+  $('portal-first-admin').style.display='none';
+  $('portal-no-users').style.display='none';
+  const up=$('portal-username-prompt');
+  if(up) up.style.display='block';
+}
+
+function showUsernameLoginForm(){
+  $('portal-user-list').style.display='none';
+  const up=$('portal-username-prompt'); if(up) up.style.display='none';
+  $('portal-uname-form').style.display='block';
+  $('portal-uname-inp').focus();
+}
+
+function showFirstAdminForm(){
+  $('portal-no-users').style.display='none';
+  $('portal-first-admin').style.display='block';
+  $('fa-name').focus();
+}
+
+async function doPortalLogin(){
+  const pass=$('portal-pass').value;
+  if(!pass){ $('portal-err').textContent='Enter your password'; return; }
+  try {
+    const snap=await window._FS.getDoc(window._FS.doc(window._db,COL+'users',_selUserId));
+    if(!snap.exists()){ $('portal-err').textContent='User not found'; return; }
+    const u=snap.data();
+    if(hp(pass)!==u.password){ $('portal-err').textContent='Incorrect password'; return; }
+    SESSION={id:_selUserId,name:u.name,role:u.role,teamId:u.teamId||null,playerId:u.playerId||null};
+    sessionStorage.setItem('ibex_sess',JSON.stringify(SESSION));
+    enterPortalApp();
+  } catch(e){ $('portal-err').textContent='Connection error'; }
+}
+
+async function doUsernameLogin(){
+  const uname=($('portal-uname-inp').value||'').trim().toLowerCase();
+  const pass=$('portal-uname-pass').value;
+  const errEl=$('portal-uname-err');
+  errEl.textContent='';
+  if(!uname||!pass){ errEl.textContent='Enter username and password'; return; }
+  try {
+    const snap=await window._FS.getDocs(window._FS.collection(window._db,COL+'users'));
+    let found=null;
+    snap.forEach(d=>{ const x=d.data(); if((x.username||'').toLowerCase()===uname&&!x.deleted)found={id:d.id,...x}; });
+    if(!found){ errEl.textContent='Username not found'; return; }
+    if(hp(pass)!==found.password){ errEl.textContent='Incorrect password'; return; }
+    SESSION={id:found.id,name:found.name,role:found.role,teamId:found.teamId||null,playerId:found.playerId||null};
+    sessionStorage.setItem('ibex_sess',JSON.stringify(SESSION));
+    enterPortalApp();
+  } catch(e){ errEl.textContent='Connection error'; }
+}
+
+async function createFirstAdmin(){
+  const name=$('fa-name').value.trim();
+  const pass=$('fa-pass').value;
+  const pass2=$('fa-pass2').value;
+  const err=$('fa-err');
+  if(!name){ err.textContent='Name required'; return; }
+  if(!pass){ err.textContent='Password required'; return; }
+  if(pass!==pass2){ err.textContent='Passwords do not match'; return; }
+  const btn=$('fa-btn'); btn.disabled=true; btn.textContent='Creating...';
+  try {
+    const id='user_'+Date.now();
+    await window._FS.setDoc(window._FS.doc(window._db,COL+'users',id),{name,role:'admin',password:hp(pass),created:Date.now()});
+    SESSION={id,name,role:'admin',teamId:null,playerId:null};
+    sessionStorage.setItem('ibex_sess',JSON.stringify(SESSION));
+    enterPortalApp();
+  } catch(e){ err.textContent='Error: '+e.message; }
+  btn.disabled=false; btn.textContent='Create Admin Account';
+}
+
+// ── PORTAL APP ENTRY ──────────────────────────────────────────
+async function enterPortalApp(){
+  $('app-name').textContent=SESSION.name;
+  $('app-role').textContent=SESSION.role;
+  $('app-av').textContent=ini(SESSION.name);
+  if(SESSION.role==='coach'){
+    $('nav-admin-section').style.display='none';
+  }
+  if(SESSION.role==='parent'){
+    showView('portal-app');
+    await loadAllData();
+    renderParentPortal();
+    return;
+  }
+  showView('portal-app');
+  await loadAllData();
+  await seedAgeGroups();
+  loadPendingBadge();
+  renderDashboard();
+  appNav('dashboard',$('ni-dash'));
+}
+
+async function seedAgeGroups(){
+  if(_cache.ageGroups.length>0)return;
+  const groups=[{name:'U8',minAge:6,maxAge:8},{name:'U10',minAge:9,maxAge:10},{name:'U12',minAge:11,maxAge:12},{name:'U14',minAge:13,maxAge:14}];
+  for(const g of groups){
+    try{
+      const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'ageGroups'),{...g,created:Date.now()});
+      _cache.ageGroups.push({id:ref.id,...g});
+    }catch(e){}
+  }
+}
+
+async function loadAllData(){
+  try{
+    const cols=[
+      ['players','players'],['teams','teams'],['coaches','users'],
+      ['ageGroups','ageGroups'],['attendance','attendance'],
+      ['assessments','assessments'],['matches','matchReports']
+    ];
+    await Promise.all(cols.map(async([key,col])=>{
+      const snap=await window._FS.getDocs(window._FS.collection(window._db,COL+col));
+      _cache[key]=[];
+      snap.forEach(d=>{ const x=d.data(); if(!x.deleted)_cache[key].push({id:d.id,...x}); });
+    }));
+    _cache.coaches=_cache.coaches.filter(u=>u.role==='coach'||u.role==='admin');
+  }catch(e){ toast('Error loading data',true); }
+}
+
+function portalLogout(){
+  sessionStorage.removeItem('ibex_sess');
+  SESSION=null;
+  showPortalAuth();
+}
+
+// ── APP NAVIGATION ────────────────────────────────────────────
+const _navTitles={dashboard:'Dashboard',players:'Players',teams:'Teams',coaches:'Coaches',agegroups:'Age Groups',pending:'Pending Registrations',parents:'Parent Accounts',attendance:'Attendance',assessment:'Assessments',matches:'Match Reports'};
+const _navActions={
+  players:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openPlayerModal()">+ Register Player</button>`,
+  teams:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openTeamModal()">+ Create Team</button>`,
+  coaches:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openCoachModal()">+ Add Coach</button>`,
+  agegroups:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openAGModal()">+ Add Age Group</button>`,
+  parents:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openParentModal()">+ Create Parent Account</button>`,
+  attendance:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openAttModal()">+ Log Attendance</button>`,
+  assessment:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openAssessModal()">+ Add Assessment</button>`,
+  matches:()=>`<button class="d-btn d-btn-red d-btn-sm" onclick="openMatchModal()">+ Add Match Report</button>`,
+};
+const _navRenders={players:renderPlayers,teams:renderTeams,coaches:renderCoaches,agegroups:renderAgeGroups,pending:renderPending,parents:renderParents,attendance:renderAttendance,assessment:renderAssessments,matches:renderMatches};
+
+function appNav(id,el){
+  document.querySelectorAll('.app-sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.app-nav-item').forEach(n=>n.classList.remove('on'));
+  $('sec-'+id)?.classList.add('on');
+  if(el) el.classList.add('on');
+  $('app-page-title').textContent=_navTitles[id]||id;
+  $('app-topbar-actions').innerHTML=_navActions[id]?_navActions[id]():'';
+  if(_navRenders[id]) _navRenders[id]();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────
+function renderDashboard(){
+  const p=_cache.players, t=_cache.teams, a=_cache.attendance;
+  $('dash-stats').innerHTML=`
+    <div class="d-card"><div class="d-card-l">Total Players</div><div class="d-card-v r">${p.length}</div><div class="d-card-s">registered</div></div>
+    <div class="d-card"><div class="d-card-l">Teams</div><div class="d-card-v">${t.length}</div><div class="d-card-s">active</div></div>
+    <div class="d-card"><div class="d-card-l">Coaches</div><div class="d-card-v">${_cache.coaches.filter(c=>c.role==='coach').length}</div><div class="d-card-s">staff</div></div>
+    <div class="d-card"><div class="d-card-l">Age Groups</div><div class="d-card-v">${_cache.ageGroups.length}</div><div class="d-card-s">groups</div></div>`;
+  const recent=[...p].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,6);
+  $('dash-players').innerHTML=recent.length
+    ? `<table class="d-tbl"><thead><tr><th>Name</th><th>Position</th><th>Team</th><th>Age</th></tr></thead><tbody>${recent.map(pl=>{
+        const tm=t.find(x=>x.id===pl.teamId);
+        return`<tr><td style="cursor:pointer;color:var(--snow)" onclick="viewPlayer('${pl.id}')">${pl.firstName} ${pl.lastName}</td><td><span class="d-badge db-red">${pl.position||'—'}</span></td><td>${tm?tm.name:'—'}</td><td>${calcAge(pl.dob)}</td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">👥</div><div class="d-empty-t">No Players</div><button class="d-btn d-btn-red d-btn-sm" onclick="openPlayerModal()">+ Register</button></div>`;
+  $('dash-teams').innerHTML=t.length
+    ? t.map(tm=>{
+        const cnt=p.filter(x=>x.teamId===tm.id).length;
+        const coach=_cache.coaches.find(c=>c.id===tm.coachId);
+        return`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)"><div><div style="font-family:var(--fb);font-size:13px;font-weight:600;color:var(--snow)">${tm.name}</div><div style="font-size:10px;color:var(--mist)">${coach?coach.name:'No coach'}</div></div><span class="d-badge db-red">${cnt}</span></div>`;
+      }).join('')
+    : `<div class="d-empty"><div class="d-empty-ico">🏟️</div><div class="d-empty-t">No Teams</div><button class="d-btn d-btn-ghost d-btn-sm" onclick="openTeamModal()">+ Create</button></div>`;
+  const recentAtt=[...a].sort((x,y)=>(y.created||0)-(x.created||0)).slice(0,8);
+  $('dash-att').innerHTML=recentAtt.length
+    ? `<table class="d-tbl"><thead><tr><th>Player</th><th>Date</th><th>Type</th><th>Status</th><th>Minutes</th></tr></thead><tbody>${recentAtt.map(at=>{
+        const pl=p.find(x=>x.id===at.playerId);
+        const sc=at.status==='Present'?'att-p':at.status==='Late'?'att-l':'att-a';
+        return`<tr><td>${pl?pl.firstName+' '+pl.lastName:'Unknown'}</td><td>${fmtDate(at.date)}</td><td><span class="d-badge db-grey">${at.sessionType}</span></td><td class="${sc}">${at.status}</td><td>${at.minutes||'—'}</td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">✅</div><div class="d-empty-t">No Attendance</div><button class="d-btn d-btn-ghost d-btn-sm" onclick="openAttModal()">+ Log</button></div>`;
+}
+
+// ── PLAYERS ───────────────────────────────────────────────────
+function renderPlayers(){
+  const tf=$('player-team-filter');
+  tf.innerHTML='<option value="">All Teams</option>'+_cache.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  filterPlayers('');
+  $('player-list-view').style.display='block';
+  $('player-profile-view').style.display='none';
+  $('app-topbar-actions').innerHTML=_navActions.players();
+}
+
+function filterPlayers(q){
+  const tid=$('player-team-filter').value;
+  let list=SESSION.role==='coach'
+    ? _cache.players.filter(p=>{ const t=_cache.teams.find(t=>t.coachId===SESSION.id); return t&&p.teamId===t.id; })
+    : _cache.players;
+  if(q) list=list.filter(p=>(p.firstName+' '+p.lastName).toLowerCase().includes(q.toLowerCase()));
+  if(tid) list=list.filter(p=>p.teamId===tid);
+  $('players-table').innerHTML=list.length
+    ? `<table class="d-tbl"><thead><tr><th>Name</th><th>Age</th><th>Position</th><th>Team</th><th>Parent</th><th>Actions</th></tr></thead><tbody>${list.map(p=>{
+        const t=_cache.teams.find(x=>x.id===p.teamId);
+        const ag=_cache.ageGroups.find(x=>x.id===p.ageGroupId);
+        return`<tr>
+          <td><div style="display:flex;align-items:center;gap:8px"><div style="width:27px;height:27px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--snow);flex-shrink:0">${ini(p.firstName+' '+p.lastName)}</div><span style="cursor:pointer" onclick="viewPlayer('${p.id}')">${p.firstName} ${p.lastName}</span></div></td>
+          <td>${calcAge(p.dob)}</td>
+          <td><span class="d-badge db-red">${p.position||'—'}</span></td>
+          <td>${t?t.name:'—'}</td>
+          <td>${p.parentName||'—'}</td>
+          <td><div style="display:flex;gap:5px">
+            <button class="d-btn d-btn-ghost d-btn-sm" onclick="viewPlayer('${p.id}')">View</button>
+            <button class="d-btn d-btn-ghost d-btn-sm" onclick="editPlayer('${p.id}')">Edit</button>
+            <button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${p.id}','player','${(p.firstName+' '+p.lastName).replace(/'/g,"\\'")}')">Del</button>
+          </div></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">👥</div><div class="d-empty-t">No Players Found</div><button class="d-btn d-btn-red" onclick="openPlayerModal()">+ Register Player</button></div>`;
+}
+
+function viewPlayer(id){
+  const p=_cache.players.find(x=>x.id===id); if(!p)return;
+  $('player-list-view').style.display='none';
+  $('player-profile-view').style.display='block';
+  $('app-topbar-actions').innerHTML='';
+  const t=_cache.teams.find(x=>x.id===p.teamId);
+  const ag=_cache.ageGroups.find(x=>x.id===p.ageGroupId);
+  const pAtt=_cache.attendance.filter(a=>a.playerId===id);
+  const pAss=_cache.assessments.filter(a=>a.playerId===id);
+  const pM=_cache.matches.filter(m=>m.playerId===id);
+  const attR=pAtt.length?Math.round(pAtt.filter(a=>a.status==='Present').length/pAtt.length*100):0;
+  const totalG=pM.reduce((s,m)=>s+(m.goals||0),0);
+  const totalA=pM.reduce((s,m)=>s+(m.assists||0),0);
+  const avgT=pAss.length?(pAss.reduce((s,a)=>{const sc=Object.values(a.scores||{});return s+(sc.reduce((x,v)=>x+v,0)/(sc.length||1));},0)/pAss.length).toFixed(1):'—';
+  $('player-profile-content').innerHTML=`
+    <div style="background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:24px;color:var(--snow);flex-shrink:0;border:3px solid var(--red-a)">${ini(p.firstName+' '+p.lastName)}</div>
+      <div style="flex:1">
+        <div style="font-family:var(--fh);font-size:30px;color:var(--snow);letter-spacing:.02em;line-height:1">${p.firstName} ${p.lastName}</div>
+        <div style="font-size:12px;color:var(--fog);margin-top:5px;display:flex;gap:12px;flex-wrap:wrap">
+          <span>🎂 ${calcAge(p.dob)} yrs</span><span>⚽ ${p.position||'—'}</span><span>🦶 ${p.preferredFoot||'—'}</span>
+          <span>🏟️ ${t?t.name:'No team'}</span><span>📋 ${ag?ag.name:'—'}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="d-btn d-btn-ghost d-btn-sm" onclick="editPlayer('${id}')">Edit</button>
+        <button class="d-btn d-btn-red d-btn-sm" onclick="openAttFor('${id}')">+ Attendance</button>
+        <button class="d-btn d-btn-red d-btn-sm" onclick="openAssessFor('${id}')">+ Assessment</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+      <div class="d-card"><div class="d-card-l">Attendance</div><div class="d-card-v r">${attR}%</div><div class="d-card-s">${pAtt.length} sessions</div></div>
+      <div class="d-card"><div class="d-card-l">Avg Tech</div><div class="d-card-v">${avgT}</div><div class="d-card-s">/5.0</div></div>
+      <div class="d-card"><div class="d-card-l">Goals</div><div class="d-card-v">${totalG}</div><div class="d-card-s">${pM.length} matches</div></div>
+      <div class="d-card"><div class="d-card-l">Assists</div><div class="d-card-v">${totalA}</div><div class="d-card-s">this season</div></div>
+    </div>
+    <div class="ptabs">
+      <div class="ptab on" onclick="showPTab('ppt-ov',this)">Overview</div>
+      <div class="ptab" onclick="showPTab('ppt-att',this)">Attendance</div>
+      <div class="ptab" onclick="showPTab('ppt-tech',this)">Technical</div>
+      <div class="ptab" onclick="showPTab('ppt-match',this)">Matches</div>
+    </div>
+    <div id="ppt-ov" class="ptab-c on">
+      <div class="g2">
+        <div class="d-panel"><div class="d-ptitle">Personal Info</div>${[['DOB',fmtDate(p.dob)],['Gender',p.gender||'—'],['School',p.school||'—'],['Grade',p.grade||'—']].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><div style="color:var(--fog)">${l}</div><div style="color:var(--snow);font-weight:500">${v}</div></div>`).join('')}</div>
+        <div class="d-panel"><div class="d-ptitle">Parent Info</div>${[['Name',p.parentName||'—'],['Phone',p.parentPhone||'—'],['Email',p.parentEmail||'—'],['Emergency',p.emergencyContact||'—']].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><div style="color:var(--fog)">${l}</div><div style="color:var(--snow);font-weight:500">${v}</div></div>`).join('')}</div>
+      </div>
+    </div>
+    <div id="ppt-att" class="ptab-c">
+      <div class="d-panel"><div class="d-ptitle">Attendance <button class="d-btn d-btn-red d-btn-sm" onclick="openAttFor('${id}')">+ Add</button></div>
+        ${pAtt.length?`<table class="d-tbl"><thead><tr><th>Date</th><th>Type</th><th>Status</th><th>Minutes</th></tr></thead><tbody>${pAtt.map(a=>`<tr><td>${fmtDate(a.date)}</td><td>${a.sessionType}</td><td class="${a.status==='Present'?'att-p':a.status==='Late'?'att-l':'att-a'}">${a.status}</td><td>${a.minutes||'—'}</td></tr>`).join('')}</tbody></table>`
+        :`<div class="d-empty" style="padding:20px"><div class="d-empty-t">No Attendance</div></div>`}
+      </div>
+    </div>
+    <div id="ppt-tech" class="ptab-c">
+      <div class="d-panel"><div class="d-ptitle">Assessments <button class="d-btn d-btn-red d-btn-sm" onclick="openAssessFor('${id}')">+ Add</button></div>
+        ${pAss.length?pAss.map(a=>`
+          <div style="background:var(--ink3);border-radius:var(--rs);padding:14px;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px"><span style="font-size:11px;color:var(--fog)">${fmtDate(a.date)}</span><span style="font-size:11px;color:var(--fog)">by ${a.coachName||'Coach'}</span></div>
+            ${SKILLS.map(sk=>{const k=sk.toLowerCase().replace(/ /g,'_');const v=a.scores[k]||0;return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="font-size:11px;color:var(--fog);width:100px;flex-shrink:0">${sk}</div><div style="flex:1;background:var(--ink2);border-radius:3px;height:6px;overflow:hidden"><div style="height:100%;background:var(--red);width:${v/5*100}%"></div></div><div style="font-family:var(--fh);font-size:14px;color:var(--snow);width:18px;text-align:right">${v}</div></div>`;}).join('')}
+            ${a.comment?`<div style="margin-top:10px;font-size:12px;color:var(--fog);border-top:1px solid var(--border);padding-top:8px">"${a.comment}"</div>`:''}
+          </div>`).join('')
+        :`<div class="d-empty" style="padding:20px"><div class="d-empty-t">No Assessments</div></div>`}
+      </div>
+    </div>
+    <div id="ppt-match" class="ptab-c">
+      <div class="d-panel"><div class="d-ptitle">Matches <button class="d-btn d-btn-red d-btn-sm" onclick="openMatchFor('${id}')">+ Add</button></div>
+        ${pM.length?`<table class="d-tbl"><thead><tr><th>Date</th><th>Opponent</th><th>G</th><th>A</th><th>Mins</th><th>Rating</th></tr></thead><tbody>${pM.map(m=>`<tr><td>${fmtDate(m.date)}</td><td>${m.opponent}</td><td style="color:var(--red);font-family:var(--fh);font-size:16px">${m.goals||0}</td><td>${m.assists||0}</td><td>${m.minutes||'—'}</td><td><span class="d-badge db-grey">${m.rating||'—'}/10</span></td></tr>`).join('')}</tbody></table>`
+        :`<div class="d-empty" style="padding:20px"><div class="d-empty-t">No Matches</div></div>`}
+      </div>
+    </div>`;
+}
+
+function showPTab(id,el){ document.querySelectorAll('.ptab-c').forEach(t=>t.classList.remove('on')); document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('on')); $(id)?.classList.add('on'); el.classList.add('on'); }
+function showPlayerList(){ renderPlayers(); $('app-topbar-actions').innerHTML=_navActions.players(); }
+
+// ── PLAYER MODAL ──────────────────────────────────────────────
+function openPlayerModal(){
+  _editPlayerId=null;
+  $('mp-t').textContent='Register Player';
+  ['p-fname','p-lname','p-pname','p-pphone','p-school','p-grade','p-injuries','p-allergies','p-emergency'].forEach(id=>$(id).value='');
+  $('p-dob').value=''; $('p-gender').value='Male'; $('p-foot').value='Right'; $('p-pos').value='Goalkeeper'; $('p-asthma').value='No';
+  $('p-ag').innerHTML='<option value="">Select</option>'+_cache.ageGroups.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+  $('p-team').innerHTML='<option value="">Select</option>'+_cache.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  openModal('modalPlayer');
+}
+
+function editPlayer(id){
+  const p=_cache.players.find(x=>x.id===id); if(!p)return;
+  _editPlayerId=id;
+  $('mp-t').textContent='Edit Player';
+  $('p-fname').value=p.firstName||''; $('p-lname').value=p.lastName||'';
+  $('p-dob').value=p.dob||''; $('p-gender').value=p.gender||'Male';
+  $('p-pos').value=p.position||'Goalkeeper'; $('p-foot').value=p.preferredFoot||'Right';
+  $('p-school').value=p.school||''; $('p-grade').value=p.grade||'';
+  $('p-pname').value=p.parentName||''; $('p-pphone').value=p.parentPhone||'';
+  $('p-injuries').value=p.injuries||''; $('p-allergies').value=p.allergies||'';
+  $('p-asthma').value=p.asthma||'No'; $('p-emergency').value=p.emergencyContact||'';
+  $('p-ag').innerHTML='<option value="">Select</option>'+_cache.ageGroups.map(a=>`<option value="${a.id}"${a.id===p.ageGroupId?' selected':''}>${a.name}</option>`).join('');
+  $('p-team').innerHTML='<option value="">Select</option>'+_cache.teams.map(t=>`<option value="${t.id}"${t.id===p.teamId?' selected':''}>${t.name}</option>`).join('');
+  openModal('modalPlayer');
+}
+
+async function savePlayer(){
+  const fn=$('p-fname').value.trim(), ln=$('p-lname').value.trim();
+  if(!fn||!ln){ toast('Name required',true); return; }
+  const btn=$('save-p-btn'); btn.disabled=true; btn.textContent='Saving...';
+  const data={firstName:fn,lastName:ln,dob:$('p-dob').value,gender:$('p-gender').value,ageGroupId:$('p-ag').value,teamId:$('p-team').value,position:$('p-pos').value,preferredFoot:$('p-foot').value,school:$('p-school').value,grade:$('p-grade').value,parentName:$('p-pname').value,parentPhone:$('p-pphone').value,injuries:$('p-injuries').value,allergies:$('p-allergies').value,asthma:$('p-asthma').value,emergencyContact:$('p-emergency').value,updatedAt:Date.now()};
+  try{
+    if(_editPlayerId){
+      await window._FS.updateDoc(window._FS.doc(window._db,COL+'players',_editPlayerId),data);
+      const i=_cache.players.findIndex(p=>p.id===_editPlayerId); if(i>=0)_cache.players[i]={..._cache.players[i],...data};
+      toast('Player updated ✓');
+    } else {
+      data.created=Date.now();
+      const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'players'),data);
+      _cache.players.push({id:ref.id,...data});
+      toast('Player registered ✓');
+    }
+    showSaving(); closeModal('modalPlayer'); renderPlayers(); renderDashboard();
+  }catch(e){toast('Error: '+e.message,true);}
+  btn.disabled=false; btn.textContent='Save Player';
+}
+
+// ── TEAMS ─────────────────────────────────────────────────────
+function renderTeams(){
+  $('teams-content').innerHTML=_cache.teams.length
+    ? `<table class="d-tbl"><thead><tr><th>Team</th><th>Age Group</th><th>Coach</th><th>Players</th><th>Actions</th></tr></thead><tbody>${_cache.teams.map(t=>{
+        const ag=_cache.ageGroups.find(a=>a.id===t.ageGroupId);
+        const coach=_cache.coaches.find(c=>c.id===t.coachId);
+        const cnt=_cache.players.filter(p=>p.teamId===t.id).length;
+        return`<tr><td>${t.name}</td><td>${ag?ag.name:'—'}</td><td>${coach?coach.name:'Unassigned'}</td><td><span class="d-badge db-red">${cnt}</span></td>
+          <td><div style="display:flex;gap:5px"><button class="d-btn d-btn-ghost d-btn-sm" onclick="editTeam('${t.id}')">Edit</button><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${t.id}','team','${t.name.replace(/'/g,"\\'")}')">Del</button></div></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">🏟️</div><div class="d-empty-t">No Teams</div><button class="d-btn d-btn-red" onclick="openTeamModal()">+ Create Team</button></div>`;
+}
+
+function openTeamModal(id){
+  $('t-ag').innerHTML='<option value="">Select</option>'+_cache.ageGroups.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+  $('t-coach').innerHTML='<option value="">Optional</option>'+_cache.coaches.filter(c=>c.role==='coach').map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  if(id){ const t=_cache.teams.find(x=>x.id===id); if(t){$('t-name').value=t.name; $('t-ag').value=t.ageGroupId||''; $('t-coach').value=t.coachId||'';} $('t-name').dataset.editId=id; }
+  else { $('t-name').value=''; delete $('t-name').dataset.editId; }
+  openModal('modalTeam');
+}
+function editTeam(id){ openTeamModal(id); }
+
+async function saveTeam(){
+  const name=$('t-name').value.trim(); if(!name){toast('Name required',true);return;}
+  const data={name,ageGroupId:$('t-ag').value,coachId:$('t-coach').value,updatedAt:Date.now()};
+  const eid=$('t-name').dataset.editId;
+  try{
+    if(eid){
+      await window._FS.updateDoc(window._FS.doc(window._db,COL+'teams',eid),data);
+      const i=_cache.teams.findIndex(t=>t.id===eid); if(i>=0)_cache.teams[i]={..._cache.teams[i],...data};
+      toast('Team updated ✓');
+    } else {
+      data.created=Date.now();
+      const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'teams'),data);
+      _cache.teams.push({id:ref.id,...data});
+      toast('Team created ✓');
+    }
+    showSaving(); closeModal('modalTeam'); renderTeams(); renderDashboard();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── COACHES ───────────────────────────────────────────────────
+function renderCoaches(){
+  const coaches=_cache.coaches.filter(c=>c.role==='coach');
+  $('coaches-content').innerHTML=coaches.length
+    ? `<table class="d-tbl"><thead><tr><th>Name</th><th>Username</th><th>Team</th><th>Actions</th></tr></thead><tbody>${coaches.map(c=>{
+        const t=_cache.teams.find(x=>x.coachId===c.id);
+        return`<tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:27px;height:27px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--snow)">${ini(c.name)}</div>${c.name}</div></td>
+          <td style="font-family:var(--fb);font-weight:500;color:var(--snow)">${c.username||'—'}</td>
+          <td>${t?t.name:'Not assigned'}</td>
+          <td><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${c.id}','coach','${c.name.replace(/'/g,"\\'")}')">Remove</button></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">👨‍🏫</div><div class="d-empty-t">No Coaches</div><div class="d-empty-s">Create coach accounts — you set their username & password.</div><button class="d-btn d-btn-red" onclick="openCoachModal()">+ Add Coach</button></div>`;
+}
+
+function openCoachModal(){
+  $('co-name').value=''; $('co-uname').value=''; $('co-pass').value='';
+  $('co-team').innerHTML='<option value="">Assign later</option>'+_cache.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  openModal('modalCoach');
+}
+
+async function saveCoach(){
+  const name=$('co-name').value.trim(), uname=$('co-uname').value.trim().toLowerCase().replace(/\s+/g,'_'), pass=$('co-pass').value.trim();
+  if(!name||!uname||!pass){ toast('All fields required',true); return; }
+  const teamId=$('co-team').value;
+  try{
+    const id='user_'+Date.now();
+    await window._FS.setDoc(window._FS.doc(window._db,COL+'users',id),{name,username:uname,role:'coach',password:hp(pass),teamId,created:Date.now()});
+    _cache.coaches.push({id,name,username:uname,role:'coach',teamId});
+    if(teamId){ await window._FS.updateDoc(window._FS.doc(window._db,COL+'teams',teamId),{coachId:id}); const t=_cache.teams.find(x=>x.id===teamId); if(t)t.coachId=id; }
+    closeModal('modalCoach');
+    // Show creds
+    $('creds-title').textContent='✓ Coach Account Created'; $('creds-sub').textContent='Share these with '+name;
+    $('creds-uname').textContent=uname; $('creds-pass').textContent=pass;
+    openModal('modalCreds');
+    renderCoaches();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── AGE GROUPS ────────────────────────────────────────────────
+function renderAgeGroups(){
+  $('agegroups-content').innerHTML=_cache.ageGroups.length
+    ? `<table class="d-tbl"><thead><tr><th>Name</th><th>Ages</th><th>Teams</th><th>Players</th><th>Actions</th></tr></thead><tbody>${_cache.ageGroups.map(a=>{
+        const teams=_cache.teams.filter(t=>t.ageGroupId===a.id);
+        const players=_cache.players.filter(p=>p.ageGroupId===a.id);
+        return`<tr><td><span class="d-badge db-red" style="font-size:11px">${a.name}</span></td><td>${a.minAge||'—'}–${a.maxAge||'—'}</td><td>${teams.length}</td><td>${players.length}</td>
+          <td><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${a.id}','ag','${a.name}')">Del</button></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">📋</div><div class="d-empty-t">No Age Groups</div><button class="d-btn d-btn-red" onclick="openAGModal()">+ Add</button></div>`;
+}
+
+function openAGModal(){ $('ag-name').value=''; $('ag-min').value=''; $('ag-max').value=''; openModal('modalAG'); }
+
+async function saveAG(){
+  const name=$('ag-name').value.trim(); if(!name){toast('Name required',true);return;}
+  const data={name,minAge:$('ag-min').value,maxAge:$('ag-max').value,created:Date.now()};
+  try{
+    const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'ageGroups'),data);
+    _cache.ageGroups.push({id:ref.id,...data});
+    toast('Age group created ✓'); showSaving(); closeModal('modalAG'); renderAgeGroups();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── PENDING REGISTRATIONS ────────────────────────────────────
+async function loadPendingBadge(){
+  try{
+    const snap=await window._FS.getDocs(window._FS.collection(window._db,COL+'registrations'));
+    let cnt=0; snap.forEach(d=>{ if(d.data().status==='pending')cnt++; });
+    const b=$('pending-badge');
+    if(b){ b.style.display=cnt>0?'inline':'none'; b.textContent=cnt; }
+  }catch(e){}
+}
+
+async function renderPending(){
+  try{
+    const snap=await window._FS.getDocs(window._FS.collection(window._db,COL+'registrations'));
+    const regs=[]; snap.forEach(d=>regs.push({id:d.id,...d.data()}));
+    const pending=regs.filter(r=>r.status==='pending');
+    const approved=regs.filter(r=>r.status==='approved');
+    const rejected=regs.filter(r=>r.status==='rejected');
+    if(!regs.length){ $('pending-content').innerHTML=`<div class="d-empty"><div class="d-empty-ico">🔔</div><div class="d-empty-t">No Registrations Yet</div><div class="d-empty-s">Public registrations will appear here.</div></div>`; return; }
+    const row=(r,showAct)=>`<div class="preg-row">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
+            <div style="font-family:var(--fh);font-size:20px;color:var(--snow)">${r.firstName} ${r.lastName}</div>
+            <span class="d-badge ${r.status==='approved'?'db-green':r.status==='rejected'?'db-red':'db-amber'}">${r.status}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;color:var(--fog);margin-bottom:8px">
+            <span>👤 ${r.parentName||'—'}</span><span>📞 ${r.parentPhone||'—'}</span><span>💳 ${r.plan?.name||'—'}</span>
+            <span>💰 ${r.plan?.priceStr||'—'}</span><span>🔖 ${r.refCode||'—'}</span>
+          </div>
+          ${r.paymentProof?`<img src="${r.paymentProof}" style="max-height:120px;border-radius:var(--rs);border:1px solid var(--border);cursor:pointer;object-fit:contain" onclick="window.open('').document.write('<img src=\\'${r.paymentProof}\\' style=\\'max-width:100%\\'>')" title="Click to enlarge">`
+          :'<div style="font-size:10px;color:var(--mist);margin-top:4px;font-style:italic">No payment proof yet</div>'}
+        </div>
+        ${showAct?`<div style="display:flex;flex-direction:column;gap:6px">
+          <button class="d-btn d-btn-sm" style="background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.3)" onclick="approveReg('${r.id}')">✓ Approve</button>
+          <button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red);border:1px solid var(--red-b)" onclick="rejectReg('${r.id}')">✗ Reject</button>
+        </div>`:''}
+      </div></div>`;
+    $('pending-content').innerHTML=`
+      <div style="margin-bottom:20px"><div style="font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:8px">🔔 Pending <span style="background:var(--red);color:var(--snow);font-size:10px;padding:1px 7px;border-radius:10px">${pending.length}</span></div>
+        ${pending.length?pending.map(r=>row(r,true)).join(''):'<div style="font-size:12px;color:var(--fog);padding:10px 0">All caught up.</div>'}
+      </div>
+      ${approved.length?`<div style="margin-bottom:20px"><div style="font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4ade80;margin-bottom:12px">✓ Approved (${approved.length})</div>${approved.map(r=>row(r,false)).join('')}</div>`:''}
+      ${rejected.length?`<div><div style="font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:12px">✗ Rejected (${rejected.length})</div>${rejected.map(r=>row(r,false)).join('')}</div>`:''}`;
+  }catch(e){toast('Error loading registrations',true);}
+}
+
+async function approveReg(regId){
+  try{
+    const snap=await window._FS.getDoc(window._FS.doc(window._db,COL+'registrations',regId));
+    const r=snap.data();
+    if(r.addedToRoster){toast('Already approved');return;}
+    await window._FS.updateDoc(window._FS.doc(window._db,COL+'registrations',regId),{status:'approved',approvedAt:Date.now(),addedToRoster:true});
+    const pData={firstName:r.firstName,lastName:r.lastName,dob:r.dob,gender:r.gender,position:r.position,preferredFoot:r.preferredFoot,school:r.school,grade:r.grade,parentName:r.parentName,parentPhone:r.parentPhone,parentEmail:r.parentEmail,injuries:r.injuries,allergies:r.allergies,asthma:r.asthma,emergencyContact:r.emergencyContact,plan:r.plan,refCode:r.refCode,teamId:'',ageGroupId:'',created:Date.now(),source:'registration'};
+    const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'players'),pData);
+    _cache.players.push({id:ref.id,...pData});
+    // Auto-generate parent creds
+    const pCreds=genParentCreds(r.parentName,r.parentPhone);
+    const pid='parent_'+Date.now();
+    await window._FS.setDoc(window._FS.doc(window._db,COL+'users',pid),{name:r.parentName,username:pCreds.uname,role:'parent',password:hp(pCreds.pass),playerId:ref.id,playerName:r.firstName+' '+r.lastName,created:Date.now()});
+    toast('✓ Approved — player added to roster');
+    // Show parent creds
+    $('creds-title').textContent='✓ Player Approved!';
+    $('creds-sub').textContent='Parent login credentials for '+r.parentName+' — parent of '+r.firstName+' '+r.lastName;
+    $('creds-uname').textContent=pCreds.uname; $('creds-pass').textContent=pCreds.pass;
+    openModal('modalCreds');
+    renderPending(); renderDashboard(); loadPendingBadge();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+function genParentCreds(name,phone){
+  const np=(name||'parent').split(' ')[0].toLowerCase().replace(/[^a-z]/g,'');
+  const ph=(phone||'').replace(/[^0-9]/g,'').slice(-4);
+  return {uname:np+(ph||Math.floor(1000+Math.random()*9000)),pass:np.charAt(0).toUpperCase()+np.slice(1)+(ph||Math.floor(100+Math.random()*900))+'@'};
+}
+
+async function rejectReg(regId){
+  if(!confirm('Reject this registration?'))return;
+  try{
+    await window._FS.updateDoc(window._FS.doc(window._db,COL+'registrations',regId),{status:'rejected',rejectedAt:Date.now()});
+    toast('Rejected'); renderPending(); loadPendingBadge();
+  }catch(e){toast('Error',true);}
+}
+
+// ── PARENTS ───────────────────────────────────────────────────
+async function renderParents(){
+  try{
+    const snap=await window._FS.getDocs(window._FS.collection(window._db,COL+'users'));
+    const parents=[]; snap.forEach(d=>{ const x=d.data(); if(x.role==='parent'&&!x.deleted)parents.push({id:d.id,...x}); });
+    $('parents-content').innerHTML=parents.length
+      ? `<table class="d-tbl"><thead><tr><th>Parent Name</th><th>Username</th><th>Linked Player</th><th>Actions</th></tr></thead><tbody>${parents.map(p=>{
+          const pl=_cache.players.find(x=>x.id===p.playerId);
+          return`<tr><td>${p.name}</td><td style="font-family:var(--fb);font-weight:500;color:var(--snow)">${p.username||'—'}</td><td>${pl?pl.firstName+' '+pl.lastName:'Not linked'}</td>
+            <td><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${p.id}','parent','${(p.name||'').replace(/'/g,"\\'")} account')">Remove</button></td></tr>`;
+        }).join('')}</tbody></table>`
+      : `<div class="d-empty"><div class="d-empty-ico">👨‍👩‍👧</div><div class="d-empty-t">No Parent Accounts</div><div class="d-empty-s">Create parent accounts so parents can view their child's progress.</div><button class="d-btn d-btn-red" onclick="openParentModal()">+ Create</button></div>`;
+  }catch(e){toast('Error loading parents',true);}
+}
+
+function openParentModal(){
+  $('par-name').value=''; $('par-uname').value=''; $('par-pass').value='';
+  $('par-player').innerHTML='<option value="">Select player</option>'+_cache.players.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+  openModal('modalParent');
+}
+
+async function saveParentAcc(){
+  const name=$('par-name').value.trim(), uname=$('par-uname').value.trim().toLowerCase().replace(/\s+/g,'_'), pass=$('par-pass').value.trim(), pid=$('par-player').value;
+  if(!name||!uname||!pass||!pid){toast('All fields required',true);return;}
+  const player=_cache.players.find(p=>p.id===pid);
+  try{
+    const id='parent_'+Date.now();
+    await window._FS.setDoc(window._FS.doc(window._db,COL+'users',id),{name,username:uname,role:'parent',password:hp(pass),playerId:pid,playerName:player?player.firstName+' '+player.lastName:'',created:Date.now()});
+    closeModal('modalParent');
+    $('creds-title').textContent='✓ Parent Account Created';
+    $('creds-sub').textContent='Share with '+name;
+    $('creds-uname').textContent=uname; $('creds-pass').textContent=pass;
+    openModal('modalCreds');
+    renderParents();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── ATTENDANCE ────────────────────────────────────────────────
+function renderAttendance(){
+  const att=[..._cache.attendance].sort((a,b)=>(b.created||0)-(a.created||0));
+  $('att-content').innerHTML=att.length
+    ? `<table class="d-tbl"><thead><tr><th>Player</th><th>Date</th><th>Type</th><th>Status</th><th>Minutes</th><th>Actions</th></tr></thead><tbody>${att.map(a=>{
+        const p=_cache.players.find(x=>x.id===a.playerId);
+        const sc=a.status==='Present'?'att-p':a.status==='Late'?'att-l':'att-a';
+        return`<tr><td>${p?p.firstName+' '+p.lastName:'Unknown'}</td><td>${fmtDate(a.date)}</td><td><span class="d-badge db-grey">${a.sessionType}</span></td><td class="${sc}">${a.status}</td><td>${a.minutes||'—'}</td>
+          <td><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${a.id}','att','this record')">Del</button></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">✅</div><div class="d-empty-t">No Attendance</div><button class="d-btn d-btn-red" onclick="openAttModal()">+ Log</button></div>`;
+}
+
+function openAttModal(pid){
+  $('att-date').value=new Date().toISOString().split('T')[0]; $('att-status').value='Present'; $('att-type').value='Training'; $('att-mins').value=''; $('att-notes').value='';
+  const players=SESSION.role==='coach'?_cache.players.filter(p=>{const t=_cache.teams.find(t=>t.coachId===SESSION.id);return t&&p.teamId===t.id;}):_cache.players;
+  $('att-player').innerHTML='<option value="">Select</option>'+players.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+  if(pid) $('att-player').value=pid;
+  openModal('modalAtt');
+}
+function openAttFor(pid){ openAttModal(pid); }
+
+async function saveAtt(){
+  const pid=$('att-player').value, date=$('att-date').value;
+  if(!pid||!date){toast('Player and date required',true);return;}
+  const data={playerId:pid,date,sessionType:$('att-type').value,status:$('att-status').value,minutes:$('att-mins').value,notes:$('att-notes').value,coachId:SESSION.id,created:Date.now()};
+  try{
+    const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'attendance'),data);
+    _cache.attendance.push({id:ref.id,...data});
+    toast('Attendance saved ✓'); showSaving(); closeModal('modalAtt'); renderAttendance(); renderDashboard();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── ASSESSMENTS ───────────────────────────────────────────────
+function renderAssessments(){
+  const ass=[..._cache.assessments].sort((a,b)=>(b.created||0)-(a.created||0));
+  $('assess-content').innerHTML=ass.length
+    ? `<table class="d-tbl"><thead><tr><th>Player</th><th>Date</th><th>Avg Score</th><th>Coach</th><th>Actions</th></tr></thead><tbody>${ass.map(a=>{
+        const p=_cache.players.find(x=>x.id===a.playerId);
+        const sc=Object.values(a.scores||{}); const avg=sc.length?(sc.reduce((s,v)=>s+v,0)/sc.length).toFixed(1):'—';
+        return`<tr><td>${p?p.firstName+' '+p.lastName:'Unknown'}</td><td>${fmtDate(a.date)}</td>
+          <td><span class="d-badge db-red">${avg}/5</span></td><td>${a.coachName||'—'}</td>
+          <td><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${a.id}','assess','this assessment')">Del</button></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">⭐</div><div class="d-empty-t">No Assessments</div><button class="d-btn d-btn-red" onclick="openAssessModal()">+ Add</button></div>`;
+}
+
+function openAssessModal(pid){
+  _techScores={};
+  $('as-date').value=new Date().toISOString().split('T')[0]; $('as-comment').value='';
+  const players=SESSION.role==='coach'?_cache.players.filter(p=>{const t=_cache.teams.find(t=>t.coachId===SESSION.id);return t&&p.teamId===t.id;}):_cache.players;
+  $('as-player').innerHTML='<option value="">Select</option>'+players.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+  if(pid) $('as-player').value=pid;
+  $('tech-score-grid').innerHTML=SKILLS.map(sk=>`<div class="sc-grid"><div class="sc-lbl">${sk}</div><div class="sc-btns">${[1,2,3,4,5].map(n=>`<button class="sc-btn" id="sb-${sk.replace(/ /g,'_')}-${n}" onclick="setTechScore('${sk}',${n})">${n}</button>`).join('')}</div></div>`).join('');
+  openModal('modalAssess');
+}
+function openAssessFor(pid){ openAssessModal(pid); }
+
+function setTechScore(skill,val){
+  const k=skill.replace(/ /g,'_'); _techScores[k]=val;
+  [1,2,3,4,5].forEach(n=>{ const b=$(`sb-${k}-${n}`); if(b)b.className='sc-btn'+(n<=val?' on':''); });
+}
+
+async function saveAssessment(){
+  const pid=$('as-player').value; if(!pid){toast('Select a player',true);return;}
+  const data={playerId:pid,date:$('as-date').value,scores:{..._techScores},comment:$('as-comment').value,coachId:SESSION.id,coachName:SESSION.name,created:Date.now()};
+  try{
+    const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'assessments'),data);
+    _cache.assessments.push({id:ref.id,...data});
+    toast('Assessment saved ✓'); showSaving(); closeModal('modalAssess'); renderAssessments();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── MATCH REPORTS ─────────────────────────────────────────────
+function renderMatches(){
+  const m=[..._cache.matches].sort((a,b)=>(b.created||0)-(a.created||0));
+  $('matches-content').innerHTML=m.length
+    ? `<table class="d-tbl"><thead><tr><th>Player</th><th>Date</th><th>Opponent</th><th>Goals</th><th>Assists</th><th>Rating</th><th>Actions</th></tr></thead><tbody>${m.map(x=>{
+        const p=_cache.players.find(y=>y.id===x.playerId);
+        return`<tr><td>${p?p.firstName+' '+p.lastName:'Unknown'}</td><td>${fmtDate(x.date)}</td><td>${x.opponent}</td>
+          <td style="color:var(--red);font-family:var(--fh);font-size:16px">${x.goals||0}</td><td>${x.assists||0}</td>
+          <td><span class="d-badge db-grey">${x.rating||'—'}/10</span></td>
+          <td><button class="d-btn d-btn-sm" style="background:var(--red-a);color:var(--red)" onclick="confirmDel('${x.id}','match','this report')">Del</button></td></tr>`;
+      }).join('')}</tbody></table>`
+    : `<div class="d-empty"><div class="d-empty-ico">⚽</div><div class="d-empty-t">No Match Reports</div><button class="d-btn d-btn-red" onclick="openMatchModal()">+ Add</button></div>`;
+}
+
+function openMatchModal(pid){
+  $('mr-date').value=new Date().toISOString().split('T')[0]; $('mr-opp').value=''; $('mr-mins').value='90'; $('mr-goals').value='0'; $('mr-ast').value='0'; $('mr-kp').value='0'; $('mr-tack').value='0'; $('mr-rating').value=''; $('mr-feedback').value='';
+  const players=SESSION.role==='coach'?_cache.players.filter(p=>{const t=_cache.teams.find(t=>t.coachId===SESSION.id);return t&&p.teamId===t.id;}):_cache.players;
+  $('mr-player').innerHTML='<option value="">Select</option>'+players.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+  if(pid) $('mr-player').value=pid;
+  openModal('modalMatch');
+}
+function openMatchFor(pid){ openMatchModal(pid); }
+
+async function saveMatch(){
+  const pid=$('mr-player').value, opp=$('mr-opp').value.trim();
+  if(!pid||!opp){toast('Player and opponent required',true);return;}
+  const data={playerId:pid,date:$('mr-date').value,opponent:opp,position:$('mr-pos').value,minutes:+$('mr-mins').value||0,goals:+$('mr-goals').value||0,assists:+$('mr-ast').value||0,keyPasses:+$('mr-kp').value||0,tackles:+$('mr-tack').value||0,rating:+$('mr-rating').value||0,feedback:$('mr-feedback').value,coachId:SESSION.id,created:Date.now()};
+  try{
+    const ref=await window._FS.addDoc(window._FS.collection(window._db,COL+'matchReports'),data);
+    _cache.matches.push({id:ref.id,...data});
+    toast('Match report saved ✓'); showSaving(); closeModal('modalMatch'); renderMatches();
+  }catch(e){toast('Error: '+e.message,true);}
+}
+
+// ── DELETE ────────────────────────────────────────────────────
+const _colMap={player:COL+'players',team:COL+'teams',coach:COL+'users',ag:COL+'ageGroups',att:COL+'attendance',assess:COL+'assessments',match:COL+'matchReports',parent:COL+'users'};
+const _cacheKey={player:'players',team:'teams',coach:'coaches',ag:'ageGroups',att:'attendance',assess:'assessments',match:'matches',parent:'coaches'};
+const _rerender={player:renderPlayers,team:renderTeams,coach:renderCoaches,ag:renderAgeGroups,att:renderAttendance,assess:renderAssessments,match:renderMatches,parent:renderParents};
+
+function confirmDel(id,type,label){
+  $('del-msg').textContent=`Delete "${label}"?`;
+  $('del-btn').onclick=async()=>{
+    try{
+      await window._FS.deleteDoc(window._FS.doc(window._db,_colMap[type],id));
+      if(_cacheKey[type]) _cache[_cacheKey[type]]=_cache[_cacheKey[type]].filter(x=>x.id!==id);
+      toast('Deleted ✓'); closeModal('modalDel');
+      if(_rerender[type]) _rerender[type]();
+      renderDashboard();
+    }catch(e){toast('Error: '+e.message,true);}
+  };
+  openModal('modalDel');
+}
+
+// ── PARENT PORTAL ─────────────────────────────────────────────
+async function renderParentPortal(){
+  const sidebar=$('.app-sidebar');
+  sidebar.style.display='none';
+  const main=document.querySelector('#portal-app main');
+  main.style.width='100%';
+  const pid=SESSION.playerId;
+  if(!pid){ main.innerHTML=`<div style="padding:40px;text-align:center"><div style="font-family:var(--fh);font-size:24px;color:var(--snow);margin-bottom:10px">No player linked</div><button class="d-btn d-btn-ghost" onclick="portalLogout()">← Sign Out</button></div>`; return; }
+  const player=_cache.players.find(p=>p.id===pid);
+  if(!player){ main.innerHTML=`<div style="padding:40px;text-align:center"><div style="font-family:var(--fh);font-size:24px;color:var(--snow)">Player not found</div><button class="d-btn d-btn-ghost" style="margin-top:16px" onclick="portalLogout()">← Sign Out</button></div>`; return; }
+  const t=_cache.teams.find(x=>x.id===player.teamId);
+  const ag=_cache.ageGroups.find(x=>x.id===player.ageGroupId);
+  const pAtt=_cache.attendance.filter(a=>a.playerId===pid);
+  const pAss=_cache.assessments.filter(a=>a.playerId===pid);
+  const pM=_cache.matches.filter(m=>m.playerId===pid);
+  const attR=pAtt.length?Math.round(pAtt.filter(a=>a.status==='Present').length/pAtt.length*100):0;
+  const totalG=pM.reduce((s,m)=>s+(m.goals||0),0);
+  const topbar=document.querySelector('.app-topbar');
+  if(topbar){ topbar.innerHTML=`<div style="font-family:var(--fh);font-size:22px;color:var(--snow)">IBEX <span style="color:var(--red)">FC</span> — Parent Portal</div><button class="d-btn d-btn-ghost d-btn-sm" onclick="portalLogout()">Sign Out</button>`; }
+  document.querySelectorAll('.app-sec').forEach(s=>s.classList.remove('on'));
+  const sec=$('sec-dashboard'); if(sec){ sec.classList.add('on');
+  sec.innerHTML=`
+    <div style="background:var(--ink2);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin-bottom:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:22px;color:var(--snow);flex-shrink:0">${ini(player.firstName+' '+player.lastName)}</div>
+      <div style="flex:1"><div style="font-family:var(--fh);font-size:26px;color:var(--snow);line-height:1">${player.firstName} ${player.lastName}</div>
+        <div style="font-size:12px;color:var(--fog);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap"><span>⚽ ${player.position||'—'}</span><span>🏟️ ${t?t.name:'No team'}</span><span>📋 ${ag?ag.name:'—'}</span></div>
+      </div>
+      <span style="background:var(--red-a);border:1px solid var(--red-b);color:var(--red);font-size:10px;font-weight:700;padding:4px 12px;border-radius:4px;font-family:var(--fb);letter-spacing:.06em;text-transform:uppercase">Read Only</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+      <div class="d-card"><div class="d-card-l">Attendance</div><div class="d-card-v r">${attR}%</div><div class="d-card-s">${pAtt.length} sessions</div></div>
+      <div class="d-card"><div class="d-card-l">Goals</div><div class="d-card-v">${totalG}</div><div class="d-card-s">${pM.length} matches</div></div>
+      <div class="d-card"><div class="d-card-l">Assessments</div><div class="d-card-v">${pAss.length}</div><div class="d-card-s">recorded</div></div>
+    </div>
+    <div class="d-panel" style="margin-bottom:14px">
+      <div class="d-ptitle">Attendance Record</div>
+      ${pAtt.length?`<table class="d-tbl"><thead><tr><th>Date</th><th>Type</th><th>Status</th><th>Minutes</th></tr></thead><tbody>${pAtt.map(a=>`<tr><td>${fmtDate(a.date)}</td><td>${a.sessionType}</td><td class="${a.status==='Present'?'att-p':a.status==='Late'?'att-l':'att-a'}">${a.status}</td><td>${a.minutes||'—'}</td></tr>`).join('')}</tbody></table>`
+      :'<div class="d-empty" style="padding:20px"><div class="d-empty-t">No attendance yet</div></div>'}
+    </div>
+    <div class="d-panel" style="margin-bottom:14px">
+      <div class="d-ptitle">Technical Assessments</div>
+      ${pAss.length?pAss.map(a=>{const sc=Object.values(a.scores||{});const avg=sc.length?(sc.reduce((s,v)=>s+v,0)/sc.length).toFixed(1):'—';return`<div style="background:var(--ink3);border-radius:var(--rs);padding:12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><div style="font-size:12px;color:var(--snow);font-weight:500">${fmtDate(a.date)}</div>${a.comment?`<div style="font-size:11px;color:var(--fog);margin-top:3px">"${a.comment}"</div>`:''}</div><div style="font-family:var(--fh);font-size:30px;color:var(--red)">${avg}<span style="font-size:14px;color:var(--fog)">/5</span></div></div>`;}).join('')
+      :'<div class="d-empty" style="padding:20px"><div class="d-empty-t">No assessments yet</div></div>'}
+    </div>
+    <div class="d-panel">
+      <div class="d-ptitle">Match Performance</div>
+      ${pM.length?`<table class="d-tbl"><thead><tr><th>Date</th><th>Opponent</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead><tbody>${pM.map(m=>`<tr><td>${fmtDate(m.date)}</td><td>${m.opponent}</td><td style="color:var(--red);font-family:var(--fh);font-size:16px">${m.goals||0}</td><td>${m.assists||0}</td><td><span class="d-badge db-grey">${m.rating||'—'}/10</span></td></tr>`).join('')}</tbody></table>`
+      :'<div class="d-empty" style="padding:20px"><div class="d-empty-t">No matches yet</div></div>'}
+    </div>`; }
+}
+
+// ── PUBLIC REGISTRATION ───────────────────────────────────────
+function selectPlan(id,name,priceStr,amount){
+  _selPlan={id,name,priceStr,amount};
+  document.querySelectorAll('.plan-c').forEach(c=>c.classList.remove('sel'));
+  const map={'3days-1month':'plan-a','3days-2months':'plan-b','2days-1month':'plan-c','2days-2months':'plan-d'};
+  const el=$(map[id]); if(el)el.classList.add('sel');
+  $('plan-err').textContent='';
+}
+
+async function submitRegistration(){
+  const fn=$('pub-fname').value.trim(), ln=$('pub-lname').value.trim();
+  const pn=$('pub-pname').value.trim(), pp=$('pub-pphone').value.trim();
+  const em=$('pub-emergency').value.trim();
+  const err=$('pub-err'); err.textContent='';
+  if(!fn||!ln){err.textContent='First and last name required';return;}
+  if(!pn||!pp){err.textContent='Parent name and phone required';return;}
+  if(!em){err.textContent='Emergency contact required';return;}
+  if(!_selPlan){$('plan-err').textContent='Please select a training plan';return;}
+  const btn=$('pub-submit-btn'); btn.disabled=true; btn.textContent='Submitting...';
+  const ref='IBEX-'+new Date().getFullYear()+'-'+Math.floor(1000+Math.random()*9000);
+  const data={firstName:fn,lastName:ln,dob:$('pub-dob').value,gender:$('pub-gender').value,position:$('pub-position').value,preferredFoot:$('pub-foot').value,school:$('pub-school').value,grade:$('pub-grade').value,parentName:pn,parentPhone:pp,parentEmail:$('pub-pemail').value,injuries:$('pub-injuries').value,allergies:$('pub-allergies').value,asthma:$('pub-asthma').value,emergencyContact:em,plan:_selPlan,refCode:ref,status:'pending',paymentProof:null,addedToRoster:false,created:Date.now()};
+  try{
+    const docRef=await window._FS.addDoc(window._FS.collection(window._db,COL+'registrations'),data);
+    _currentRegId=docRef.id;
+    $('pay-plan-display').textContent=_selPlan.name;
+    $('pay-amount-display').textContent=_selPlan.priceStr;
+    $('pay-ref-display').textContent=ref;
+    _payB64=null;
+    $('upload-zone').innerHTML='<div style="font-size:28px;margin-bottom:8px">📸</div><div style="font-size:12px;color:var(--fog)">Tap to upload screenshot</div><div style="font-size:10px;color:var(--mist);margin-top:3px">JPG, PNG accepted</div>';
+    showView('portal-payment');
+  }catch(e){err.textContent='Submission failed — check connection';}
+  btn.disabled=false; btn.textContent='Submit Registration →';
+}
+
+function previewPaymentFile(input){
+  const file=input.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    _payB64=e.target.result;
+    $('upload-zone').innerHTML=`<img src="${e.target.result}" style="max-width:100%;max-height:200px;border-radius:var(--rs);object-fit:contain"><div style="font-size:11px;color:var(--fog);margin-top:6px">Screenshot ready ✓ — tap to change</div>`;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function confirmPayment(){
+  const btn=$('pay-confirm-btn'); btn.disabled=true; btn.textContent='Submitting...';
+  try{
+    await window._FS.updateDoc(window._FS.doc(window._db,COL+'registrations',_currentRegId),{paymentProof:_payB64||null,paymentSubmittedAt:Date.now()});
+    const snap=await window._FS.getDoc(window._FS.doc(window._db,COL+'registrations',_currentRegId));
+    const d=snap.data();
+    $('ty-details').innerHTML=[['Player',d.firstName+' '+d.lastName],['Parent',d.parentName],['Phone',d.parentPhone],['Plan',d.plan.name],['Amount',d.plan.priceStr],['Reference',d.refCode]].map(([l,v])=>`<div class="ty-row"><div class="ty-row-l">${l}</div><div class="ty-row-v">${v}</div></div>`).join('');
+    showView('portal-thankyou');
+  }catch(e){toast('Error — try again',true);}
+  btn.disabled=false; btn.textContent='Confirm & Submit Payment Proof';
+}
+
+// ── MODAL CLOSE ON BACKDROP ───────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.modal').forEach(m=>{
+    m.addEventListener('click',function(e){if(e.target===this)closeModal(this.id);});
+  });
+  // Keyboard support
+  $('portal-pass')?.addEventListener('keydown',e=>{ if(e.key==='Enter')doPortalLogin(); });
+
+  // Check for existing session
+  waitFB(async()=>{
+    const saved=sessionStorage.getItem('ibex_sess');
+    if(saved){ try{ SESSION=JSON.parse(saved); await enterPortalApp(); return; }catch(e){ sessionStorage.removeItem('ibex_sess'); } }
+    // Default: show website
+    showView('website');
+  });
+
+  setTimeout(()=>{
+    // If Firebase never loaded, still show website
+    if(!window._fbReady) showView('website');
+  },6000);
+});
+</script>
+</body>
+</html>
