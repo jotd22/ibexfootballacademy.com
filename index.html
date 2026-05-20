@@ -509,6 +509,76 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1100px){.d-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:780px){#portal-app{flex-direction:column}.app-sidebar{position:static;width:100%;height:auto}.g2,.g3{grid-template-columns:1fr}.d-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.d-cards{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.fg.g3{grid-template-columns:1fr}.preg-grid{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}.pm-grid{grid-template-columns:1fr}}
+
+/* ════ ADMIN EDIT MODE ════ */
+.admin-edit-mode .editable-field{
+  outline:2px dashed rgba(220,38,38,.5);
+  border-radius:4px;
+  cursor:pointer;
+  position:relative;
+  transition:outline .15s;
+  min-height:1em;
+}
+.admin-edit-mode .editable-field:hover{
+  outline:2px solid var(--red);
+  background:rgba(220,38,38,.06);
+}
+.admin-edit-mode .editable-field::after{
+  content:'✏️ Click to edit';
+  position:absolute;
+  top:-22px;left:0;
+  font-size:10px;
+  background:var(--red);
+  color:var(--snow);
+  padding:2px 7px;
+  border-radius:3px;
+  font-family:var(--fb);
+  font-weight:600;
+  letter-spacing:.04em;
+  white-space:nowrap;
+  opacity:0;
+  transition:opacity .15s;
+  pointer-events:none;
+  z-index:10;
+}
+.admin-edit-mode .editable-field:hover::after{ opacity:1; }
+.admin-edit-mode .coach-photo .admin-edit-overlay{ opacity:1; }
+.admin-edit-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-family:var(--fb);font-weight:600;
+  color:var(--snow);opacity:0;transition:opacity .18s;
+  z-index:2;cursor:pointer;
+}
+/* Admin floating toolbar */
+#admin-toolbar{
+  position:fixed;top:80px;right:20px;z-index:300;
+  background:var(--red);border-radius:var(--r);
+  padding:10px 16px;box-shadow:var(--sh2);
+  display:none;flex-direction:column;gap:8px;
+  font-family:var(--fb);font-size:12px;font-weight:600;color:var(--snow);
+  min-width:180px;
+}
+#admin-toolbar.show{display:flex;}
+#admin-toolbar-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:2px}
+.admin-tb-btn{background:rgba(255,255,255,.15);border:none;border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:12px;font-weight:600;padding:8px 12px;cursor:pointer;text-align:left;transition:background .14s;width:100%}
+.admin-tb-btn:hover{background:rgba(255,255,255,.25)}
+.admin-tb-btn.danger{background:rgba(0,0,0,.2);}
+/* Edit text modal */
+#editTextModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:400;align-items:center;justify-content:center;padding:20px}
+#editTextModal.open{display:flex}
+#edit-textarea{width:100%;background:var(--ink3);border:1px solid var(--bord2);border-radius:var(--rs);color:var(--snow);font-family:var(--fb);font-size:14px;padding:14px;min-height:120px;resize:vertical;line-height:1.6}
+#edit-textarea:focus{outline:none;border-color:var(--red)}
+/* Image picker */
+#admin-img-input{display:none}
+/* Portal edit website button */
+.portal-edit-web-btn{width:100%;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.3);border-radius:var(--rs);color:var(--red);font-family:var(--fb);font-size:12px;font-weight:600;padding:9px;cursor:pointer;margin-top:8px;transition:all .14s;text-align:center}
+.portal-edit-web-btn:hover{background:var(--red);color:var(--snow)}
+/* Logo upload zone */
+.logo-upload-zone{border:2px dashed var(--bord2);border-radius:var(--rs);padding:16px;text-align:center;cursor:pointer;transition:border-color .15s;display:inline-block}
+.logo-upload-zone:hover{border-color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -524,13 +594,14 @@ a{color:inherit;text-decoration:none}
 <!-- NAV -->
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
-    <div class="nav-logo" onclick="scrollTo('#home')">IBEX <span>FC</span></div>
+    <div class="nav-logo" onclick="sectionScroll('#home')" id="nav-logo-text">IBEX <span>FC</span></div>
     <div class="nav-links">
-      <div class="nav-link" onclick="scrollTo('#about')">About</div>
-      <div class="nav-link" onclick="scrollTo('#programs')">Programs</div>
-      <div class="nav-link" onclick="scrollTo('#coaches')">Coaches</div>
-      <div class="nav-link" onclick="scrollTo('#facilities')">Facilities</div>
-      <div class="nav-link" onclick="scrollTo('#contact')">Contact</div>
+      <div class="nav-link" onclick="sectionScroll('#about')">About</div>
+      <div class="nav-link" onclick="sectionScroll('#programs')">Programs</div>
+      <div class="nav-link" onclick="sectionScroll('#coaches')">Coaches</div>
+      <div class="nav-link" onclick="sectionScroll('#facilities')">Facilities</div>
+      <div class="nav-link" onclick="sectionScroll('#news')">News</div>
+      <div class="nav-link" onclick="sectionScroll('#contact')">Contact</div>
     </div>
     <div style="display:flex;gap:10px;align-items:center">
       <button class="nav-portal-btn" onclick="showPortalAuth()">Sign In</button>
@@ -568,11 +639,11 @@ a{color:inherit;text-decoration:none}
     <p class="hero-sub">Ibex Football Academy is building Ethiopia's finest youth footballers — through elite coaching, structured development, and a culture of excellence.</p>
     <div class="hero-actions">
       <button class="btn-primary" onclick="showView('portal-register')">Register Your Child</button>
-      <button class="btn-secondary" onclick="scrollTo('#about')">Learn More</button>
+      <button class="btn-secondary" onclick="sectionScroll('#about')">Learn More</button>
     </div>
     <div class="hero-stats">
       <div>
-        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-num" id="stat-players">140<span>+</span></div>
         <div class="hero-stat-label">Players Enrolled</div>
       </div>
       <div>
@@ -631,17 +702,21 @@ a{color:inherit;text-decoration:none}
     <div class="vm-card">
       <div class="vm-card-ico">🎯</div>
       <div class="vm-card-title">Our Vision</div>
-      <div class="vm-card-body">To be Ethiopia's leading football academy — producing players who compete at the highest levels nationally and internationally, and who carry the values of excellence, integrity, and pride wherever they go.</div>
+      <div class="vm-card-body editable-field" id="text-vision" data-key="text_vision">To be Ethiopia's leading football academy — producing players who compete at the highest levels nationally and internationally, and who carry the values of excellence, integrity, and pride wherever they go.</div>
     </div>
     <div class="vm-card">
       <div class="vm-card-ico">🚀</div>
       <div class="vm-card-title">Our Mission</div>
-      <div class="vm-card-body">To provide every young player with a structured, high-quality development environment — combining elite coaching, modern training methods, and a supportive community that believes in their potential.</div>
+      <div class="vm-card-body editable-field" id="text-mission" data-key="text_mission">To provide every young player with a structured, high-quality development environment — combining elite coaching, modern training methods, and a supportive community that believes in their potential.</div>
     </div>
     <div class="vm-card">
       <div class="vm-card-ico">⭐</div>
       <div class="vm-card-title">Our Values</div>
-      <div class="vm-card-body"><strong style="color:var(--snow)">Excellence</strong> — we demand the best from ourselves every day.<br><br><strong style="color:var(--snow)">Discipline</strong> — consistency builds champions.<br><br><strong style="color:var(--snow)">Unity</strong> — we grow together as a team and a community.</div>
+      <div class="vm-card-body editable-field" id="text-values" data-key="text_values">Excellence — we demand the best from ourselves every day.
+
+Discipline — consistency builds champions.
+
+Unity — we grow together as a team and a community.</div>
     </div>
   </div>
 </section>
@@ -719,51 +794,70 @@ a{color:inherit;text-decoration:none}
     <h2 class="section-title">The <span class="red">Coaching</span> Team</h2>
     <p class="section-sub">Led by experienced, passionate coaches committed to developing every player to their full potential.</p>
   </div>
-  <div class="coaches-grid">
-    <div class="coach-card">
-      <div class="coach-photo">
-        <div class="coach-photo-placeholder">YT</div>
+  <div id="coaches-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="coach-card" id="coach-0">
+      <div class="coach-photo" id="coach-photo-0" style="cursor:pointer" onclick="adminImgClick('coach-photo-0','coach_0')">
+        <div class="coach-photo-placeholder" id="coach-initials-0">YT</div>
         <div class="coach-photo-overlay"></div>
+        <div class="admin-edit-overlay">📷 Change Photo</div>
       </div>
       <div class="coach-info">
-        <div class="coach-name">Yohannes Tadesse</div>
-        <div class="coach-role">Founder & Head Coach</div>
-        <div class="coach-bio">Dynamic football coach with international playing experience in Sweden and China. Former captain with extensive youth development expertise and CAF coaching certification.</div>
-        <div class="coach-tags">
-          <span class="coach-tag">CAF License</span>
-          <span class="coach-tag">Tactical Analysis</span>
-          <span class="coach-tag">Youth Development</span>
-        </div>
+        <div class="coach-name editable-field" id="coach-name-0" data-key="coach_name_0">Yohannes Tadesse</div>
+        <div class="coach-role editable-field" id="coach-role-0" data-key="coach_role_0">Founder & Head Coach</div>
+        <div class="coach-bio editable-field" id="coach-bio-0" data-key="coach_bio_0">Dynamic football coach with international playing experience in Sweden and China. Former captain with extensive youth development expertise and CAF coaching certification.</div>
+        <div class="coach-tags"><span class="coach-tag editable-field" id="coach-tags-0" data-key="coach_tags_0">CAF License · Tactical Analysis · Youth Development</span></div>
       </div>
     </div>
-    <div class="coach-card">
-      <div class="coach-photo">
-        <div class="coach-photo-placeholder">AC</div>
+    <div class="coach-card" id="coach-1">
+      <div class="coach-photo" id="coach-photo-1" style="cursor:pointer" onclick="adminImgClick('coach-photo-1','coach_1')">
+        <div class="coach-photo-placeholder" id="coach-initials-1">AC</div>
         <div class="coach-photo-overlay"></div>
+        <div class="admin-edit-overlay">📷 Change Photo</div>
       </div>
       <div class="coach-info">
-        <div class="coach-name">Assistant Coach</div>
-        <div class="coach-role">Technical Coach — U8 &amp; U10</div>
-        <div class="coach-bio">Specializing in technical development for younger age groups. Expert in creating a fun, high-quality learning environment for beginners.</div>
-        <div class="coach-tags">
-          <span class="coach-tag">Technical Skills</span>
-          <span class="coach-tag">U8 Specialist</span>
-        </div>
+        <div class="coach-name editable-field" id="coach-name-1" data-key="coach_name_1">Assistant Coach</div>
+        <div class="coach-role editable-field" id="coach-role-1" data-key="coach_role_1">Technical Coach — U8 & U10</div>
+        <div class="coach-bio editable-field" id="coach-bio-1" data-key="coach_bio_1">Specializing in technical development for younger age groups. Expert in creating a fun, high-quality learning environment for beginners.</div>
+        <div class="coach-tags"><span class="coach-tag editable-field" id="coach-tags-1" data-key="coach_tags_1">Technical Skills · U8 Specialist</span></div>
       </div>
     </div>
-    <div class="coach-card">
-      <div class="coach-photo">
-        <div class="coach-photo-placeholder">AC</div>
+    <div class="coach-card" id="coach-2">
+      <div class="coach-photo" id="coach-photo-2" style="cursor:pointer" onclick="adminImgClick('coach-photo-2','coach_2')">
+        <div class="coach-photo-placeholder" id="coach-initials-2">AC</div>
         <div class="coach-photo-overlay"></div>
+        <div class="admin-edit-overlay">📷 Change Photo</div>
       </div>
       <div class="coach-info">
-        <div class="coach-name">Assistant Coach</div>
-        <div class="coach-role">Performance Coach — U12 &amp; U14</div>
-        <div class="coach-bio">Focused on physical conditioning and tactical development for the older age groups. Prepares players for competitive football.</div>
-        <div class="coach-tags">
-          <span class="coach-tag">Performance</span>
-          <span class="coach-tag">Conditioning</span>
-        </div>
+        <div class="coach-name editable-field" id="coach-name-2" data-key="coach_name_2">Assistant Coach</div>
+        <div class="coach-role editable-field" id="coach-role-2" data-key="coach_role_2">Performance Coach — U12 & U14</div>
+        <div class="coach-bio editable-field" id="coach-bio-2" data-key="coach_bio_2">Focused on physical conditioning and tactical development for older age groups. Prepares players for competitive football.</div>
+        <div class="coach-tags"><span class="coach-tag editable-field" id="coach-tags-2" data-key="coach_tags_2">Performance · Conditioning</span></div>
+      </div>
+    </div>
+    <div class="coach-card" id="coach-3">
+      <div class="coach-photo" id="coach-photo-3" style="cursor:pointer" onclick="adminImgClick('coach-photo-3','coach_3')">
+        <div class="coach-photo-placeholder" id="coach-initials-3">AC</div>
+        <div class="coach-photo-overlay"></div>
+        <div class="admin-edit-overlay">📷 Change Photo</div>
+      </div>
+      <div class="coach-info">
+        <div class="coach-name editable-field" id="coach-name-3" data-key="coach_name_3">Assistant Coach</div>
+        <div class="coach-role editable-field" id="coach-role-3" data-key="coach_role_3">Fitness & Conditioning Coach</div>
+        <div class="coach-bio editable-field" id="coach-bio-3" data-key="coach_bio_3">Specialist in youth physical development. Designs and delivers conditioning programs tailored to each age group.</div>
+        <div class="coach-tags"><span class="coach-tag editable-field" id="coach-tags-3" data-key="coach_tags_3">Fitness · Conditioning</span></div>
+      </div>
+    </div>
+    <div class="coach-card" id="coach-4">
+      <div class="coach-photo" id="coach-photo-4" style="cursor:pointer" onclick="adminImgClick('coach-photo-4','coach_4')">
+        <div class="coach-photo-placeholder" id="coach-initials-4">AC</div>
+        <div class="coach-photo-overlay"></div>
+        <div class="admin-edit-overlay">📷 Change Photo</div>
+      </div>
+      <div class="coach-info">
+        <div class="coach-name editable-field" id="coach-name-4" data-key="coach_name_4">Assistant Coach</div>
+        <div class="coach-role editable-field" id="coach-role-4" data-key="coach_role_4">Goalkeeping Coach</div>
+        <div class="coach-bio editable-field" id="coach-bio-4" data-key="coach_bio_4">Dedicated goalkeeper trainer with experience developing shot-stoppers at all youth levels.</div>
+        <div class="coach-tags"><span class="coach-tag editable-field" id="coach-tags-4" data-key="coach_tags_4">Goalkeeping · Specialist</span></div>
       </div>
     </div>
   </div>
@@ -776,12 +870,39 @@ a{color:inherit;text-decoration:none}
     <h2 class="section-title">Training <span class="red">Facilities</span></h2>
     <p class="section-sub">Our players train in quality facilities designed to support their development at every level.</p>
   </div>
-  <div class="facilities-grid">
-    <div class="facility-card"><div class="facility-ico-wrap">🏟️</div><div class="facility-body"><div class="facility-name">Training Ground</div><div class="facility-desc">Full-size and small-sided pitches in Addis Ababa — maintained for year-round training sessions.</div></div></div>
-    <div class="facility-card"><div class="facility-ico-wrap">🏋️</div><div class="facility-body"><div class="facility-name">Fitness Area</div><div class="facility-desc">Dedicated space for physical conditioning, agility training and warm-up routines.</div></div></div>
-    <div class="facility-card"><div class="facility-ico-wrap">📊</div><div class="facility-body"><div class="facility-name">Video Analysis</div><div class="facility-desc">Match and training analysis through Once Sport — coaches review performance with players.</div></div></div>
-    <div class="facility-card"><div class="facility-ico-wrap">🩺</div><div class="facility-body"><div class="facility-name">Medical Support</div><div class="facility-desc">First aid provision at all training sessions and matches. Player medical records maintained securely.</div></div></div>
+  <div class="facilities-grid" id="facilities-grid">
+    <div class="facility-card"><div class="facility-ico-wrap" id="fac-ico-0">🏟️</div><div class="facility-body"><div class="facility-name editable-field" id="fac-name-0" data-key="fac_name_0">Training Ground</div><div class="facility-desc editable-field" id="fac-desc-0" data-key="fac_desc_0">Full-size and small-sided pitches in Addis Ababa — maintained for year-round training sessions.</div></div></div>
+    <div class="facility-card"><div class="facility-ico-wrap" id="fac-ico-1">🏋️</div><div class="facility-body"><div class="facility-name editable-field" id="fac-name-1" data-key="fac_name_1">Fitness Area</div><div class="facility-desc editable-field" id="fac-desc-1" data-key="fac_desc_1">Dedicated space for physical conditioning, agility training and warm-up routines.</div></div></div>
+    <div class="facility-card"><div class="facility-ico-wrap" id="fac-ico-2">📊</div><div class="facility-body"><div class="facility-name editable-field" id="fac-name-2" data-key="fac_name_2">Video Analysis</div><div class="facility-desc editable-field" id="fac-desc-2" data-key="fac_desc_2">Match and training analysis through Once Sport — coaches review performance with players.</div></div></div>
+    <div class="facility-card"><div class="facility-ico-wrap" id="fac-ico-3">🩺</div><div class="facility-body"><div class="facility-name editable-field" id="fac-name-3" data-key="fac_name_3">Medical Support</div><div class="facility-desc editable-field" id="fac-desc-3" data-key="fac_desc_3">First aid provision at all training sessions and matches. Player medical records maintained securely.</div></div></div>
   </div>
+</section>
+
+
+<!-- LATEST NEWS -->
+<section class="section section-dark" id="news">
+  <div class="section-header">
+    <div class="section-eyebrow">Stay Updated</div>
+    <h2 class="section-title">Latest <span class="red">News</span></h2>
+  </div>
+  <div id="news-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+    <div class="vm-card" id="news-0">
+      <div style="font-size:10px;color:var(--red);font-family:var(--fb);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px editable-field" id="news-date-0" data-key="news_date_0">January 2025</div>
+      <div class="vm-card-title editable-field" id="news-title-0" data-key="news_title_0">Academy Opens Its Doors</div>
+      <div class="vm-card-body editable-field" id="news-body-0" data-key="news_body_0">Ibex Football Academy officially launched in Addis Ababa with our first cohort of players across U8, U10, U12 and U14 age groups.</div>
+    </div>
+    <div class="vm-card" id="news-1">
+      <div style="font-size:10px;color:var(--red);font-family:var(--fb);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px" class="editable-field" id="news-date-1" data-key="news_date_1">March 2025</div>
+      <div class="vm-card-title editable-field" id="news-title-1" data-key="news_title_1">First Tournament Appearance</div>
+      <div class="vm-card-body editable-field" id="news-body-1" data-key="news_body_1">Our U12 and U14 teams competed in their first tournament — a proud milestone for the academy and a great learning experience for all players.</div>
+    </div>
+    <div class="vm-card" id="news-2">
+      <div style="font-size:10px;color:var(--red);font-family:var(--fb);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px" class="editable-field" id="news-date-2" data-key="news_date_2">Latest Update</div>
+      <div class="vm-card-title editable-field" id="news-title-2" data-key="news_title_2">Growing Strong — 140+ Players</div>
+      <div class="vm-card-body editable-field" id="news-body-2" data-key="news_body_2">The academy continues to grow with over 140 registered players and an expanding coaching staff committed to excellence.</div>
+    </div>
+  </div>
+  <div id="news-nav-link" style="margin-top:4px"></div>
 </section>
 
 <!-- JOIN CTA -->
@@ -818,11 +939,14 @@ a{color:inherit;text-decoration:none}
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-logo">IBEX <span>FC</span></div>
-    <div class="footer-copy">© 2025 Ibex Football Academy. All rights reserved.</div>
+    <div style="text-align:center">
+      <div class="footer-copy">© 2025 Ibex Football Academy. All rights reserved.</div>
+      <div style="font-size:11px;color:var(--mist);margin-top:4px;font-family:var(--fs);font-style:italic">Designed by Yohannes Tadesse Mehari</div>
+    </div>
     <div class="footer-links">
       <div class="footer-link" onclick="showPortalAuth()">Staff Portal</div>
       <div class="footer-link" onclick="showView('portal-register')">Register</div>
-      <div class="footer-link" onclick="scrollTo('#contact')">Contact</div>
+      <div class="footer-link" onclick="sectionScroll('#contact')">Contact</div>
     </div>
   </div>
 </footer>
@@ -1064,6 +1188,7 @@ a{color:inherit;text-decoration:none}
       <div><div class="app-user-name" id="app-name">User</div><div class="app-user-role" id="app-role">Role</div></div>
     </div>
     <div class="app-nav-grp" id="nav-admin-section">
+      <div class="app-nav-item" onclick="launchEditMode()" id="ni-editweb" style="color:var(--red)"><span class="app-nav-ico">✏️</span>Edit Website</div>
       <div class="app-nav-lbl">Admin</div>
       <div class="app-nav-item on" onclick="appNav('dashboard',this)" id="ni-dash"><span class="app-nav-ico">📊</span>Dashboard</div>
       <div class="app-nav-item" onclick="appNav('players',this)" id="ni-players"><span class="app-nav-ico">👥</span>Players</div>
@@ -1078,6 +1203,9 @@ a{color:inherit;text-decoration:none}
       <div class="app-nav-item" onclick="appNav('attendance',this)" id="ni-att"><span class="app-nav-ico">✅</span>Attendance</div>
       <div class="app-nav-item" onclick="appNav('assessment',this)" id="ni-assess"><span class="app-nav-ico">⭐</span>Assessments</div>
       <div class="app-nav-item" onclick="appNav('matches',this)" id="ni-matches"><span class="app-nav-ico">⚽</span>Match Reports</div>
+    </div>
+    <div id="sidebar-edit-web-wrap" style="padding:0 14px 10px;display:none">
+      <button class="portal-edit-web-btn" onclick="launchEditMode()">✏️ Edit Website</button>
     </div>
     <div class="app-sidebar-foot">
       <button class="app-logout" onclick="portalLogout()">← Sign Out</button>
@@ -1361,17 +1489,19 @@ function waitFB(cb){ if(window._fbReady)cb(); else document.addEventListener('fb
 // ── VIEW MANAGER ─────────────────────────────────────────────
 function showView(id){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
-  $('view-'+id)?.classList.add('on');
-  window.scrollTo(0,0);
+  const el=$('view-'+id);
+  if(el) el.classList.add('on');
+  document.body.scrollTop=0;
+  document.documentElement.scrollTop=0;
 }
 function backToWebsite(){ showView('website'); }
 function showPortalAuth(){
   showView('portal-auth');
-  loadPortalUserList();
+  waitFB(()=>loadPortalUserList());
 }
 
 // ── WEBSITE ──────────────────────────────────────────────────
-function scrollTo(hash){ document.querySelector(hash)?.scrollIntoView({behavior:'smooth'}); }
+function sectionScroll(hash){ document.querySelector(hash)?.scrollIntoView({behavior:'smooth'}); }
 function toggleMobile(){ $('mobile-menu').classList.toggle('open'); }
 
 // Scroll effect for nav
@@ -1499,6 +1629,7 @@ async function enterPortalApp(){
   $('app-name').textContent=SESSION.name;
   $('app-role').textContent=SESSION.role;
   $('app-av').textContent=ini(SESSION.name);
+  if(SESSION.role==='admin') showEditWebBtn();
   if(SESSION.role==='coach'){
     $('nav-admin-section').style.display='none';
   }
@@ -2221,6 +2352,213 @@ async function confirmPayment(){
   btn.disabled=false; btn.textContent='Confirm & Submit Payment Proof';
 }
 
+
+// ═══════════════════════════════════════════════════════════════
+//  ADMIN WEBSITE EDITOR
+// ═══════════════════════════════════════════════════════════════
+let _editMode = false;
+let _editKey = null;
+let _editEl = null;
+let _imgTargetKey = null;
+let _imgTargetEl = null;
+const SITE_COL = COL + 'siteContent';
+
+// Load saved site content on page load
+async function loadSiteContent(){
+  try {
+    const snap = await window._FS.getDocs(window._FS.collection(window._db, SITE_COL));
+    snap.forEach(d => {
+      const data = d.data();
+      // Apply to page
+      Object.entries(data).forEach(([key, val]) => applySiteContent(key, val));
+    });
+  } catch(e) { /* silent fail — website works without saved content */ }
+}
+
+function applySiteContent(key, val){
+  // Text fields
+  const el = document.querySelector('[data-key="'+key+'"]');
+  if(el && typeof val === 'string') {
+    el.textContent = val;
+    return;
+  }
+  // Images
+  if(key.startsWith('img_coach_')) {
+    const coachIdx = key.replace('img_coach_','');
+    const photoEl = document.getElementById('coach-photo-'+coachIdx);
+    if(photoEl) {
+      const existing = photoEl.querySelector('img.coach-real-img');
+      if(existing) existing.remove();
+      const img = document.createElement('img');
+      img.src = val; img.className = 'coach-real-img';
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1';
+      const placeholder = photoEl.querySelector('.coach-photo-placeholder');
+      if(placeholder) placeholder.style.display = 'none';
+      photoEl.insertBefore(img, photoEl.firstChild);
+    }
+    return;
+  }
+  if(key === 'img_academy_logo') {
+    applyLogo(val);
+    return;
+  }
+  if(key === 'stat_players') {
+    const el2 = document.getElementById('stat-players');
+    if(el2) el2.innerHTML = val + '<span>+</span>';
+  }
+}
+
+function applyLogo(src){
+  // Replace text logos with image
+  ['nav-logo-text'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) {
+      el.innerHTML = `<img src="${src}" style="height:36px;object-fit:contain;vertical-align:middle">`;
+    }
+  });
+}
+
+// Launch edit mode
+function launchEditMode(){
+  backToWebsite();
+  setTimeout(() => toggleAdminEditMode(true), 200);
+}
+
+function toggleAdminEditMode(on){
+  _editMode = on;
+  const toolbar = document.getElementById('admin-toolbar');
+  const website = document.getElementById('view-website');
+  if(on){
+    website.classList.add('admin-edit-mode');
+    toolbar.classList.add('show');
+    toast('Edit mode ON — click any text or photo to edit');
+    // Attach click handlers to all editable fields
+    document.querySelectorAll('.editable-field').forEach(el => {
+      el.onclick = () => openEditModal(el);
+    });
+  } else {
+    website.classList.remove('admin-edit-mode');
+    toolbar.classList.remove('show');
+    toast('Changes saved ✓');
+  }
+}
+
+// Edit text
+function openEditModal(el){
+  if(!_editMode) return;
+  _editEl = el;
+  _editKey = el.dataset.key;
+  const title = document.getElementById('edit-modal-title');
+  const sub = document.getElementById('edit-modal-sub');
+  title.textContent = 'Edit: ' + el.id.replace(/-/g,' ').replace(/_/g,' ');
+  sub.textContent = 'Edit the text below and click Save.';
+  document.getElementById('edit-textarea').value = el.textContent;
+  document.getElementById('editTextModal').classList.add('open');
+}
+
+function closeEditModal(){
+  document.getElementById('editTextModal').classList.remove('open');
+}
+
+async function saveEditedText(){
+  if(!_editEl || !_editKey) return;
+  const newVal = document.getElementById('edit-textarea').value.trim();
+  _editEl.textContent = newVal;
+  closeEditModal();
+  // Save to Firebase
+  try {
+    await window._FS.setDoc(
+      window._FS.doc(window._db, SITE_COL, _editKey),
+      { [_editKey]: newVal, updatedAt: Date.now() },
+      { merge: true }
+    );
+    toast('Saved ✓');
+  } catch(e) { toast('Error saving: '+e.message, true); }
+}
+
+// Coach/image upload
+function adminImgClick(photoElId, key){
+  if(!_editMode) return;
+  _imgTargetKey = 'img_'+key;
+  _imgTargetEl = photoElId;
+  const input = document.getElementById('admin-img-input');
+  input.value = '';
+  input.onchange = handleImgUpload;
+  input.click();
+}
+
+async function handleImgUpload(e){
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async function(ev){
+    const b64 = ev.target.result;
+    applySiteContent(_imgTargetKey, b64);
+    // Save to Firebase
+    try {
+      await window._FS.setDoc(
+        window._FS.doc(window._db, SITE_COL, _imgTargetKey),
+        { [_imgTargetKey]: b64, updatedAt: Date.now() },
+        { merge: true }
+      );
+      toast('Photo updated ✓');
+    } catch(e2) { toast('Error: '+e2.message, true); }
+  };
+  reader.readAsDataURL(file);
+}
+
+// Logo upload
+function adminUploadLogo(){
+  const input = document.getElementById('admin-logo-input');
+  input.value = '';
+  input.onchange = async function(e){
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = async function(ev){
+      const b64 = ev.target.result;
+      applyLogo(b64);
+      try {
+        await window._FS.setDoc(
+          window._FS.doc(window._db, SITE_COL, 'img_academy_logo'),
+          { img_academy_logo: b64, updatedAt: Date.now() },
+          { merge: true }
+        );
+        toast('Logo updated ✓');
+      } catch(e2) { toast('Error: '+e2.message, true); }
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
+// Hero stats edit
+function adminEditHeroStats(){
+  const cur = document.getElementById('stat-players');
+  const val = cur ? cur.textContent.replace('+','').trim() : '140';
+  const newVal = prompt('Enter players enrolled number (e.g. 140):', val);
+  if(!newVal) return;
+  if(cur) cur.innerHTML = newVal + '<span>+</span>';
+  window._FS.setDoc(window._FS.doc(window._db, SITE_COL, 'stat_players'),
+    { stat_players: newVal, updatedAt: Date.now() }, { merge: true }
+  ).then(()=>toast('Stats updated ✓')).catch(e=>toast('Error',true));
+}
+
+// Training hours edit
+function adminEditTrainingHours(){
+  const el = document.getElementById('text-training-hours');
+  if(el) openEditModal(el);
+}
+
+// Show edit website button when admin logs in
+function showEditWebBtn(){
+  const w = document.getElementById('sidebar-edit-web-wrap');
+  if(w) w.style.display = 'block';
+}
+
+// Close edit modal on backdrop click
+document.addEventListener('click', function(e){
+  if(e.target.id === 'editTextModal') closeEditModal();
+});
+
 // ── MODAL CLOSE ON BACKDROP ───────────────────────────────────
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.modal').forEach(m=>{
@@ -2229,19 +2567,53 @@ document.addEventListener('DOMContentLoaded',()=>{
   // Keyboard support
   $('portal-pass')?.addEventListener('keydown',e=>{ if(e.key==='Enter')doPortalLogin(); });
 
-  // Check for existing session
+  // Load saved site content
+  waitFB(()=>loadSiteContent());
+
+  // Show website immediately — don't wait for Firebase
+  showView('website');
+  
+  // Check for existing session in background
   waitFB(async()=>{
     const saved=sessionStorage.getItem('ibex_sess');
-    if(saved){ try{ SESSION=JSON.parse(saved); await enterPortalApp(); return; }catch(e){ sessionStorage.removeItem('ibex_sess'); } }
-    // Default: show website
-    showView('website');
+    if(saved){
+      try{
+        SESSION=JSON.parse(saved);
+        await enterPortalApp();
+      }catch(e){
+        sessionStorage.removeItem('ibex_sess');
+        showView('website');
+      }
+    }
   });
-
-  setTimeout(()=>{
-    // If Firebase never loaded, still show website
-    if(!window._fbReady) showView('website');
-  },6000);
 });
 </script>
+
+<!-- ADMIN EDIT TOOLBAR -->
+<div id="admin-toolbar">
+  <div id="admin-toolbar-title">✏️ Edit Mode On</div>
+  <button class="admin-tb-btn" onclick="adminUploadLogo()">🖼️ Change Academy Logo</button>
+  <button class="admin-tb-btn" onclick="adminEditHeroStats()">📊 Edit Hero Stats</button>
+  <button class="admin-tb-btn" onclick="adminEditTrainingHours()">🕐 Edit Training Hours</button>
+  <button class="admin-tb-btn danger" onclick="toggleAdminEditMode(false)">✓ Done Editing</button>
+</div>
+
+<!-- EDIT TEXT MODAL -->
+<div id="editTextModal">
+  <div class="mbox" style="max-width:560px">
+    <div class="mbox-t" id="edit-modal-title">Edit Content</div>
+    <div class="mbox-s" id="edit-modal-sub">Click Save when done.</div>
+    <textarea id="edit-textarea"></textarea>
+    <div class="mact">
+      <button class="d-btn d-btn-ghost" onclick="closeEditModal()">Cancel</button>
+      <button class="d-btn d-btn-red" onclick="saveEditedText()">Save Changes ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- HIDDEN FILE INPUTS -->
+<input type="file" id="admin-img-input" accept="image/*">
+<input type="file" id="admin-logo-input" accept="image/*">
+
 </body>
 </html>
